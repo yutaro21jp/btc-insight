@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import BitcoinBeginnerSeriesBanner from '@/components/BitcoinBeginnerSeriesBanner'
 import { getAllTerms } from '@/lib/posts'
 
 export default function TaxonomySidebar() {
@@ -8,7 +9,8 @@ export default function TaxonomySidebar() {
   ].filter((group) => group.terms.length)
 
   return (
-    <aside className="lg:col-span-1 lg:sticky top-8 h-fit">
+    <aside className="lg:col-span-1 lg:sticky top-8 h-fit space-y-4">
+      <BitcoinBeginnerSeriesBanner />
       <div className="bg-gray-100 p-6 rounded-lg space-y-6">
         {groups.map((group) => (
           <div key={group.key}>

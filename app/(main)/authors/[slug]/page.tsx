@@ -75,13 +75,13 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
 
   return (
     <div className="max-w-7xl mx-auto px-4 pt-8">
-      <h1 className="text-4xl font-extrabold my-8 text-center text-gray-800">
-        執筆者：{author.name}
+      <h1 className="my-8 flex items-center gap-3 text-base font-semibold text-gray-700 before:h-px before:w-5 before:shrink-0 before:bg-gray-200 after:h-px after:flex-1 after:bg-gray-200">
+        執筆者
       </h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-8">
-          <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
+          <section aria-labelledby="author-name">
             <div className="flex flex-col md:flex-row md:items-center gap-4">
               {author.image && (
                 <SafeImage
@@ -93,7 +93,10 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
                   className="rounded-full object-cover w-24 h-24 md:w-28 md:h-28"
                 />
               )}
-              <div className="flex-1 space-y-2">
+              <div className="min-w-0 flex-1 space-y-2">
+                <h2 id="author-name" className="text-lg font-bold text-gray-800">
+                  {author.name}
+                </h2>
                 {hasProfileMeta && (
                   <p className="text-sm text-gray-600">
                     {author.title && <span>{author.title}</span>}
@@ -106,7 +109,7 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
                   </p>
                 )}
                 {author.bio && (
-                  <div className="prose prose-sm max-w-none text-gray-800">
+                  <div className="[overflow-wrap:anywhere] text-gray-800 [&_p:last-child]:mb-0 [&_p]:text-sm sm:[&_p]:text-base">
                     <Markdown>{author.bio}</Markdown>
                   </div>
                 )}
@@ -165,7 +168,7 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
                 </div>
               </div>
             )}
-          </div>
+          </section>
 
           {posts.length === 0 ? (
             <EmptyPosts message="この執筆者の記事はまだありません。" />

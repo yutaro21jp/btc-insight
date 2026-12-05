@@ -12,7 +12,7 @@ export default function Header() {
     <header className="w-full border-b">
       <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
         {/* 左：ロゴ */}
-        <Link href="/" className="flex items-center space-x-2">
+        <Link href="/" className="flex cursor-pointer items-center space-x-2">
           <Image
             src="/images/common/btc-insight-header.webp"
             alt="BTCインサイト"

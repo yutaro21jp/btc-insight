@@ -53,7 +53,7 @@ draft: true
 - **公開Repo内のファイルは下書きも閲覧できます。機密情報は置かないでください。**
 - `date` は `YYYY-MM-DD` 形式です。表示順に使用し、予約公開の機能はありません。
 - 任意で `updated`、`image`、`imageAlt`、`showImage`、`author`、`categories`、`tags`、`series`、`faq` を設定できます。未知の項目や不正な値は検証エラーになります。
-- ビットコイン入門シリーズの記事には `series: { slug: bitcoin-beginners, number: 1 }` を設定します。`number` は記事の回数に合わせます。特集ページには公開済みの記事が回順で並びます。
+- ビットコイン入門シリーズの記事には `series: { slug: bitcoin-beginners, number: 1 }` を設定します。`number` は記事の回数に合わせます。特集ページでは第1部から第5部の見出しの下に、公開済みの記事が回順で並びます。
 - `updated` は更新日です。`image: /images/posts/bitcoin-basics.webp` でカバー画像を指定できます。画像は `public/images/posts/` に置きます。HTTPS画像も使用できます。
 - `imageAlt` を使うと、カバー画像とSNS共有時のプレビューに画像の説明を付けられます。
 - `showImage: false` にすると、カバー画像を記事本文の先頭に表示しません。
