@@ -231,7 +231,7 @@ summary.periodHeading {
 }
 
 @media (max-width: 30rem) {
-  .intro .calendarTitle {
+  .intro .compactTitle {
     font-size: clamp(1.125rem, 6.25vw, 1.875rem);
   }
 }

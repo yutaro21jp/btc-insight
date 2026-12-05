@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import EmptyPosts from '@/components/EmptyPosts'
 import PostCard from '@/components/PostCard'
+import { bitcoinBeginnerSeries } from '@/lib/bitcoin-beginner-series'
 import { bitcoinReference } from '@/lib/bitcoin-reference'
 import { getPosts } from '@/lib/posts'
 
@@ -26,6 +27,22 @@ export default function HomePage() {
           無料ニュースレターに登録
         </a>
       </div>
+      <Link
+        href={bitcoinBeginnerSeries.path}
+        className="group mb-8 flex items-center justify-between gap-4 rounded-lg border border-amber-200 bg-amber-50 p-5 hover:border-amber-600"
+      >
+        <span>
+          <span className="block font-bold text-amber-900 group-hover:underline group-hover:underline-offset-4">
+            {bitcoinBeginnerSeries.title}
+          </span>
+          <span className="mt-1 block text-sm leading-relaxed text-gray-700">
+            {bitcoinBeginnerSeries.description}
+          </span>
+        </span>
+        <span aria-hidden="true" className="text-amber-800">
+          →
+        </span>
+      </Link>
       {featured.length ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {featured.map((post) => (

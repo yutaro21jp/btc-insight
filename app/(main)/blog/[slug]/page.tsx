@@ -4,8 +4,10 @@ import { notFound } from 'next/navigation'
 import Markdown from '@/components/Markdown'
 import Newsletter from '@/components/Newsletter'
 import PostCard from '@/components/PostCard'
+import PostTitle from '@/components/PostTitle'
 import SafeImage from '@/components/SafeImage'
 import ShareButtons from '@/components/ShareButtons'
+import { bitcoinBeginnerSeries } from '@/lib/bitcoin-beginner-series'
 import { getPostBySlug, getPosts, getRelatedPosts } from '@/lib/posts'
 import { absoluteUrl, defaultOgImage, formatDate, serializeJsonLd, siteName } from '@/lib/site'
 
@@ -27,6 +29,7 @@ export async function generateMetadata({
   const post = getPost((await params).slug)
   const title = `${post.title} | ${siteName}`
   const image = post.image ? absoluteUrl(post.image) : defaultOgImage
+  const images = post.image && post.imageAlt ? [{ url: image, alt: post.imageAlt }] : [image]
   return {
     title,
     description: post.description,
@@ -37,11 +40,11 @@ export async function generateMetadata({
       type: 'article',
       siteName,
       url: absoluteUrl(`/blog/${post.slug}`),
-      images: [image],
+      images,
       publishedTime: post.date,
       modifiedTime: post.updated || post.date,
     },
-    twitter: { card: 'summary_large_image', title, description: post.description, images: [image] },
+    twitter: { card: 'summary_large_image', title, description: post.description, images },
   }
 }
 
@@ -109,7 +112,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   ]
 
   return (
-    <div className="max-w-3xl mx-auto py-10 px-4">
+    <div className="max-w-3xl mx-auto py-10 sm:px-4">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
@@ -128,13 +131,26 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           </span>
         ))}
       </nav>
-      <h1 className="text-3xl font-bold mb-4">{post.title}</h1>
+      {post.series?.slug === bitcoinBeginnerSeries.slug && (
+        <p className="mb-2 flex flex-wrap items-center gap-x-3 text-sm text-gray-600">
+          <Link
+            href={bitcoinBeginnerSeries.path}
+            className="font-semibold text-amber-800 underline underline-offset-4"
+          >
+            {bitcoinBeginnerSeries.title}
+          </Link>
+          <span>第{post.series.number}回</span>
+        </p>
+      )}
+      <h1 className="mb-4 text-2xl font-bold leading-snug [word-break:auto-phrase] sm:text-3xl">
+        <PostTitle title={post.title} />
+      </h1>
       {post.showImage && post.image && (
         <SafeImage
           src={post.image}
-          alt={post.title}
+          alt={post.imageAlt ?? post.title}
           width={800}
-          height={400}
+          height={450}
           sizes="(min-width: 768px) 768px, 100vw"
           className="rounded w-full h-auto mb-6"
         />

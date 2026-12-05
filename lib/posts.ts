@@ -54,6 +54,7 @@ const frontmatterSchema = z.strictObject({
   updated: dateSchema.optional(),
   description: text,
   image: imageSchema.optional(),
+  imageAlt: text.optional(),
   showImage: z.boolean().default(true),
   author: slugSchema
     .refine(
@@ -63,6 +64,7 @@ const frontmatterSchema = z.strictObject({
     .optional(),
   categories: termsSchema,
   tags: termsSchema,
+  series: z.strictObject({ slug: slugSchema, number: z.number().int().positive() }).optional(),
   faq: z.array(z.strictObject({ question: text, answer: text })).default([]),
   draft: z.boolean().default(true),
 })

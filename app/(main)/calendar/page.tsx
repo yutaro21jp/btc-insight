@@ -33,7 +33,7 @@ export default function CalendarPage() {
   return (
     <div className={styles.page}>
       <header className={styles.intro}>
-        <h1 className={styles.calendarTitle}>
+        <h1 className={styles.compactTitle}>
           <span className="whitespace-nowrap">ビットコイン</span>
           <wbr />
           <span className="whitespace-nowrap">記念日カレンダー</span>
