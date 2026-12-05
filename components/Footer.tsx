@@ -3,9 +3,21 @@ import { bitcoinReference } from '@/lib/bitcoin-reference'
 
 export default function Footer() {
   return (
-    <footer className="border-t mt-12 py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center gap-4 md:flex-row md:justify-between md:items-center">
+    <footer className="mt-12">
+      <p className="mx-auto max-w-7xl px-4 pb-6 text-center text-sm leading-relaxed text-gray-600">
+        記事やサイトへのご指摘、テーマや企画のアイデアは、
+        <Link
+          href="https://github.com/yutaro21jp/btc-insight"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-amber-800 underline underline-offset-4"
+        >
+          GitHub
+        </Link>
+        にお寄せください。
+      </p>
+      <div className="border-t py-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 sm:px-6 md:flex-row md:justify-between lg:px-8">
           <nav className="flex flex-wrap justify-center gap-4 md:gap-6 order-1 md:order-2">
             <Link href="/" className="text-gray-500 hover:text-gray-900">
               ホーム

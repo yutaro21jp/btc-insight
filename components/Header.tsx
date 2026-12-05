@@ -83,13 +83,11 @@ export default function Header() {
             <Link href="/blog" onClick={() => setIsOpen(false)}>
               記事
             </Link>
-            <div className="flex gap-5 whitespace-nowrap">
-              {Object.values(bitcoinReference).map(({ path, label }) => (
-                <Link key={path} href={path} onClick={() => setIsOpen(false)}>
-                  {label}
-                </Link>
-              ))}
-            </div>
+            {Object.values(bitcoinReference).map(({ path, label }) => (
+              <Link key={path} href={path} onClick={() => setIsOpen(false)}>
+                {label}
+              </Link>
+            ))}
             <Link
               href="https://diamondhandscommunity.substack.com/about"
               target="_blank"

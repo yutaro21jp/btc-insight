@@ -195,13 +195,6 @@ summary.periodHeading {
   line-height: 1.75;
 }
 
-.closing a {
-  color: var(--accent);
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
 @media (min-width: 40rem) {
   .jumpNav ul {
     grid-template-columns: repeat(10, minmax(0, 1fr));

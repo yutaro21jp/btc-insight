@@ -51,17 +51,7 @@ export default function Timeline() {
           </ul>
         </details>
       ))}
-      <p className={styles.closing}>
-        年表への追記や修正は、
-        <a
-          href="https://github.com/yutaro21jp/btc-insight"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub
-        </a>
-        でご提案ください。
-      </p>
+      <p className={styles.closing}>ブロックの生成日はUTC基準です。</p>
     </>
   )
 }
