@@ -21,7 +21,10 @@ export default function BitcoinBeginnerSeriesPage() {
         {parts.map(({ part, title, articles }) => (
           <section key={part} aria-labelledby={`part-${part}`} className="py-4 sm:py-5">
             <div className="flex items-baseline justify-between gap-3">
-              <h2 id={`part-${part}`} className="text-base font-bold leading-snug sm:text-xl">
+              <h2
+                id={`part-${part}`}
+                className="text-base font-bold leading-snug text-amber-800 sm:text-xl"
+              >
                 第{part}部：{title}
               </h2>
               {articles.length === 0 && <p className="shrink-0 text-sm text-gray-600">準備中</p>}
@@ -43,7 +46,7 @@ export default function BitcoinBeginnerSeriesPage() {
                         className="aspect-video w-full rounded-md bg-amber-50 object-cover"
                       />
                       <div>
-                        <p className="text-sm font-semibold tabular-nums text-amber-800">
+                        <p className="text-sm font-semibold tabular-nums text-gray-600">
                           第{number}回
                         </p>
                         <h3 className="mt-1 text-xl font-bold leading-snug [word-break:auto-phrase] group-hover:underline group-hover:underline-offset-4">

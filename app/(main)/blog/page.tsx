@@ -33,7 +33,7 @@ export default function BlogPage() {
           {posts.length ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {posts.map((post) => (
-                <PostCard key={post.slug} post={post} />
+                <PostCard key={post.slug} post={post} id={`post-${post.slug}`} />
               ))}
             </div>
           ) : (

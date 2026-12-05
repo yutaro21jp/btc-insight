@@ -11,6 +11,7 @@ export default function HomePage() {
   const featured = (
     welcomePost ? [welcomePost, ...posts.filter((post) => post.slug !== 'welcome')] : posts
   ).slice(0, 12)
+  const nextPost = posts.find((post) => !featured.includes(post))
 
   return (
     <div className="max-w-7xl mx-auto px-4">
@@ -38,10 +39,10 @@ export default function HomePage() {
       )}
       <div className="text-center mt-8">
         <Link
-          href="/blog"
+          href={nextPost ? `/blog#post-${nextPost.slug}` : '/blog'}
           className="inline-block bg-black text-white px-6 py-2 rounded hover:bg-gray-800 transition"
         >
-          ▶︎ ブログ記事をさらに見る
+          {nextPost ? '▶︎ ブログ記事をさらに見る' : '▶︎ 記事一覧を見る'}
         </Link>
       </div>
       <nav

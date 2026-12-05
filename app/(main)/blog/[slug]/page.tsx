@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import AuthorBio from '@/components/AuthorBio'
+import BitcoinBeginnerSeriesBanner from '@/components/BitcoinBeginnerSeriesBanner'
 import Markdown from '@/components/Markdown'
 import Newsletter from '@/components/Newsletter'
 import PostCard from '@/components/PostCard'
@@ -51,6 +52,7 @@ export async function generateMetadata({
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
   const post = getPost((await params).slug)
   const { author } = post
+  const beginnerEpisode = post.series?.slug === bitcoinBeginnerSeries.slug ? post.series : undefined
   const pageUrl = absoluteUrl(`/blog/${post.slug}`)
   const relatedPosts = getRelatedPosts(post)
   const authorTitle = [author?.title, author?.organization].filter(Boolean).join(' / ')
@@ -144,7 +146,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           </span>
         ))}
       </nav>
-      {post.series?.slug === bitcoinBeginnerSeries.slug && (
+      {beginnerEpisode && (
         <p className="mb-2 flex flex-wrap items-center gap-x-3 text-sm text-gray-600">
           <Link
             href={bitcoinBeginnerSeries.path}
@@ -152,7 +154,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           >
             {bitcoinBeginnerSeries.title}
           </Link>
-          <span>第{post.series.number}回</span>
+          <span>第{beginnerEpisode.number}回</span>
         </p>
       )}
       <h1 className="mb-4 text-2xl font-bold leading-snug [word-break:auto-phrase] sm:text-3xl">
@@ -171,6 +173,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       <article className="text-gray-800 leading-relaxed break-words [overflow-wrap:anywhere]">
         <Markdown>{post.body}</Markdown>
       </article>
+      {beginnerEpisode && <BitcoinBeginnerSeriesBanner className="mt-8" />}
 
       <div className="mt-10">
         {author ? (
@@ -263,7 +266,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           ))}
         </div>
       )}
-      <ShareButtons pageUrl={pageUrl} title={post.title} />
+      <ShareButtons key={post.slug} pageUrl={pageUrl} title={post.title} />
       {relatedPosts.length > 0 && (
         <section className="mt-12">
           <h2 className="text-2xl font-bold mb-4 text-gray-800">関連記事</h2>

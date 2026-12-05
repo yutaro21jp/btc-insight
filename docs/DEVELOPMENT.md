@@ -58,7 +58,7 @@ draft: true
 - `showImage: false` にすると、カバー画像を記事本文の先頭に表示しません。
 - `categories` と `tags` は `name`（表示名）と `slug`（URL）の配列です。`slug` には半角英小文字・数字・ハイフンを使います。例えば `name: 基礎知識`、`slug: basics` は `/categories/basics` になります。同じ分類には同じ名前とslugを使ってください。表示名を変更してもURLを維持できます。
 - `author` を使う場合は `content/authors.json` のキーを指定します。名前・画像に加え、略歴 (`bio`)、肩書き (`title`)、所属 (`organization`)、拠点 (`location`)、専門領域 (`expertise`)、実績 (`achievements`)、資格 (`credentials`)、SNS (`socialLinks`) を設定できます。SNSは `nostr`、`x`、`github` のHTTPS URLを指定します。
-- `welcome.md` を公開した場合は、トップページの先頭に固定表示します。
+- トップページには最大12本の記事を掲載します。`welcome.md` を公開した場合は先頭に固定表示します。「ブログ記事をさらに見る」からは、トップに掲載していない最初の記事に移動します。
 
 ### 本文の書式
 

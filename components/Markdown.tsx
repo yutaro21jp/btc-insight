@@ -122,7 +122,7 @@ export default function Markdown({ children }: { children: string }) {
           />
         ),
         table: ({ children }) => (
-          <table className="block w-full overflow-x-auto my-6 text-left border-collapse">
+          <table className="block w-full overflow-x-auto my-6 text-left border-collapse [overflow-wrap:normal]">
             {children}
           </table>
         ),

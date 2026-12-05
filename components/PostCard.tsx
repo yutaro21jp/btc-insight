@@ -3,12 +3,21 @@ import SafeImage from '@/components/SafeImage'
 import type { Post } from '@/lib/posts'
 import { formatDate } from '@/lib/site'
 
-export default function PostCard({ post, compact = false }: { post: Post; compact?: boolean }) {
+export default function PostCard({
+  post,
+  id,
+  compact = false,
+}: {
+  post: Post
+  id?: string
+  compact?: boolean
+}) {
   const Heading = compact ? 'h3' : 'h2'
   return (
     <Link
+      id={id}
       href={`/blog/${post.slug}`}
-      className="border rounded-lg overflow-hidden shadow-sm hover:shadow-md transition block"
+      className="block scroll-mt-4 overflow-hidden rounded-lg border shadow-sm transition hover:shadow-md"
     >
       <SafeImage
         src={post.image}
