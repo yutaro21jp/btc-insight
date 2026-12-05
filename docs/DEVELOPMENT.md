@@ -56,6 +56,7 @@ draft: true
 - ビットコイン入門シリーズの記事には `series: { slug: bitcoin-beginners, number: 1 }` を設定します。`number` は記事の回数に合わせます。特集ページでは第1部から第5部の見出しの下に、公開済みの記事が回順で並びます。
 - `updated` は更新日です。`image: /images/posts/bitcoin-basics.webp` でカバー画像を指定できます。画像は `public/images/posts/` に置きます。HTTPS画像も使用できます。
 - `imageAlt` を使うと、カバー画像とSNS共有時のプレビューに画像の説明を付けられます。
+- 入門シリーズのアイキャッチは、第1回の画像（`public/images/posts/what-is-money.webp`）を見本に、手描きのアニメ風のタッチと塗りの質感を揃えます。題材や色合いは各回の本文に合わせます。文字を入れず、16:9のWebP（標準1200×675）で保存します。
 - `showImage: false` にすると、カバー画像を記事本文の先頭に表示しません。
 - `categories` と `tags` は `name`（表示名）と `slug`（URL）の配列です。`slug` には半角英小文字・数字・ハイフンを使います。例えば `name: 基礎知識`、`slug: basics` は `/categories/basics` になります。同じ分類には同じ名前とslugを使ってください。表示名を変更してもURLを維持できます。
 - `author` を使う場合は `content/authors.json` のキーを指定します。名前・画像に加え、略歴 (`bio`)、肩書き (`title`)、所属 (`organization`)、拠点 (`location`)、専門領域 (`expertise`)、実績 (`achievements`)、資格 (`credentials`)、SNS (`socialLinks`) を設定できます。SNSは `nostr`、`x`、`github` のHTTPS URLを指定します。
