@@ -1,5 +1,8 @@
 import Link from 'next/link'
-import { bitcoinReference } from '@/lib/bitcoin-reference'
+import { bitcoinContentLinks } from '@/lib/bitcoin-content'
+
+const footerLinkClass =
+  'inline-flex min-h-6 items-center rounded-sm hover:text-gray-900 hover:underline hover:underline-offset-4'
 
 export default function Footer() {
   return (
@@ -16,40 +19,66 @@ export default function Footer() {
         </Link>
         にお寄せください。
       </p>
-      <div className="border-t py-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 sm:px-6 md:flex-row md:justify-between lg:px-8">
-          <nav className="flex flex-wrap justify-center gap-4 md:gap-6 order-1 md:order-2">
-            <Link href="/" className="text-gray-500 hover:text-gray-900">
-              ホーム
-            </Link>
-            <Link href="/blog" className="text-gray-500 hover:text-gray-900">
-              記事
-            </Link>
-            <div className="flex gap-3 whitespace-nowrap">
-              {Object.values(bitcoinReference).map(({ path, label }) => (
-                <Link key={path} href={path} className="text-gray-500 hover:text-gray-900">
-                  {label}
+      <div className="border-t py-6">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-4 sm:px-6 md:flex-row md:justify-between lg:px-8">
+          <nav
+            aria-label="フッター"
+            className="order-1 flex flex-col items-center gap-3 text-sm text-gray-600 md:order-2 md:items-end lg:flex-row lg:items-center lg:gap-6"
+          >
+            <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 md:justify-end">
+              <li>
+                <Link href="/" className={footerLinkClass}>
+                  ホーム
                 </Link>
-              ))}
+              </li>
+              <li>
+                <Link href="/blog" className={footerLinkClass}>
+                  記事
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="https://diamondhandscommunity.substack.com/about"
+                  className={footerLinkClass}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  後援
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="https://diamondhandscommunity.substack.com"
+                  className={footerLinkClass}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  ニュースレター
+                </Link>
+              </li>
+            </ul>
+            <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-4">
+              <span
+                id="footer-content-label"
+                className="whitespace-nowrap font-semibold text-gray-700"
+              >
+                コンテンツ
+              </span>
+              <ul
+                aria-labelledby="footer-content-label"
+                className="flex flex-wrap justify-center gap-x-3 gap-y-2 sm:gap-x-4"
+              >
+                {bitcoinContentLinks.map(({ path, label }) => (
+                  <li key={path}>
+                    <Link href={path} className={footerLinkClass + ' whitespace-nowrap'}>
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <Link
-              href="https://diamondhandscommunity.substack.com/about"
-              className="text-gray-500 hover:text-gray-900"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              後援
-            </Link>
-            <Link
-              href="https://diamondhandscommunity.substack.com"
-              className="text-gray-500 hover:text-gray-900"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              ニュースレター
-            </Link>
           </nav>
-          <div className="text-sm text-gray-500 order-2 md:order-1 text-center md:text-left">
+          <div className="order-2 text-center text-sm text-gray-500 md:order-1 md:text-left">
             &copy; {new Date().getFullYear()}{' '}
             <Link href="/" className="hover:underline">
               BTCインサイト
