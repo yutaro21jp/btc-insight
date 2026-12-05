@@ -1,11 +1,11 @@
 import { getAllAuthors, getAuthorBySlug, getPostsByAuthorSlug } from '@/lib/posts'
 import { notFound } from 'next/navigation'
+import AuthorBio from '@/components/AuthorBio'
 import PostCard from '@/components/PostCard'
 import EmptyPosts from '@/components/EmptyPosts'
 import TaxonomySidebar from '@/components/TaxonomySidebar'
 import Link from 'next/link'
 import SafeImage from '@/components/SafeImage'
-import Markdown from '@/components/Markdown'
 
 import { pageMetadata } from '@/lib/site'
 
@@ -75,10 +75,6 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
 
   return (
     <div className="max-w-7xl mx-auto px-4 pt-8">
-      <h1 className="my-8 flex items-center gap-3 text-base font-semibold text-gray-700 before:h-px before:w-5 before:shrink-0 before:bg-gray-200 after:h-px after:flex-1 after:bg-gray-200">
-        執筆者
-      </h1>
-
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-8">
           <section aria-labelledby="author-name">
@@ -94,9 +90,9 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
                 />
               )}
               <div className="min-w-0 flex-1 space-y-2">
-                <h2 id="author-name" className="text-lg font-bold text-gray-800">
+                <h1 id="author-name" className="text-2xl font-bold text-gray-800">
                   {author.name}
-                </h2>
+                </h1>
                 {hasProfileMeta && (
                   <p className="text-sm text-gray-600">
                     {author.title && <span>{author.title}</span>}
@@ -108,11 +104,7 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
                     )}
                   </p>
                 )}
-                {author.bio && (
-                  <div className="[overflow-wrap:anywhere] text-gray-800 [&_p:last-child]:mb-0 [&_p]:text-sm sm:[&_p]:text-base">
-                    <Markdown>{author.bio}</Markdown>
-                  </div>
-                )}
+                {author.bio && <AuthorBio bio={author.bio} />}
                 {author.expertise?.length > 0 && (
                   <div className="flex flex-wrap gap-2">
                     {author.expertise.map((item: string, idx: number) => (

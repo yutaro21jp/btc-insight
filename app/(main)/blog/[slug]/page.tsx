@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import AuthorBio from '@/components/AuthorBio'
 import Markdown from '@/components/Markdown'
 import Newsletter from '@/components/Newsletter'
 import PostCard from '@/components/PostCard'
@@ -50,9 +51,10 @@ export async function generateMetadata({
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
   const post = getPost((await params).slug)
+  const { author } = post
   const pageUrl = absoluteUrl(`/blog/${post.slug}`)
   const relatedPosts = getRelatedPosts(post)
-  const authorTitle = [post.author?.title, post.author?.organization].filter(Boolean).join(' / ')
+  const authorTitle = [author?.title, author?.organization].filter(Boolean).join(' / ')
   const breadcrumbs = [
     { name: 'ホーム', href: '/' },
     { name: 'ブログ', href: '/blog' },
@@ -73,11 +75,11 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       mainEntityOfPage: pageUrl,
       articleSection: post.categories[0]?.name,
       keywords: post.tags.map((term) => term.name),
-      author: post.author
+      author: author
         ? {
             '@type': 'Person',
-            name: post.author.name,
-            url: absoluteUrl(`/authors/${post.author.slug}`),
+            name: author.name,
+            url: absoluteUrl(`/authors/${author.slug}`),
           }
         : undefined,
       publisher: {
@@ -110,6 +112,18 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         ]
       : []),
   ]
+  const publicationDates = (
+    <div className="text-sm text-gray-500">
+      <p>
+        公開日：<time dateTime={post.date}>{formatDate(post.date)}</time>
+      </p>
+      {post.updated && (
+        <p>
+          更新日：<time dateTime={post.updated}>{formatDate(post.updated)}</time>
+        </p>
+      )}
+    </div>
+  )
 
   return (
     <div className="max-w-3xl mx-auto py-10 sm:px-4">
@@ -159,38 +173,51 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <Markdown>{post.body}</Markdown>
       </article>
 
-      <div className="mt-10 flex items-center text-gray-500 text-sm">
-        {post.author && (
-          <Link href={`/authors/${post.author.slug}`} className="mr-2">
-            <SafeImage
-              src={post.author.image}
-              alt={post.author.name}
-              width={60}
-              height={60}
-              sizes="60px"
-              className="rounded-full object-cover"
-            />
-          </Link>
-        )}
-        <div>
-          {post.author && (
-            <Link
-              href={`/authors/${post.author.slug}`}
-              className="text-gray-800 font-semibold hover:underline"
+      <div className="mt-10">
+        {author ? (
+          <section
+            aria-labelledby="post-author-heading"
+            className="relative rounded-lg border border-gray-200 px-3 pb-4 pt-5 max-[359px]:px-2 sm:px-5 sm:pb-5"
+          >
+            <h2
+              id="post-author-heading"
+              className="absolute -top-2.5 left-3 bg-white px-2 text-sm font-semibold leading-5 text-gray-700 sm:left-4"
             >
-              {post.author.name}
-            </Link>
-          )}
-          {authorTitle && <p className="text-gray-500 text-xs">{authorTitle}</p>}
-          <p>
-            公開日：<time dateTime={post.date}>{formatDate(post.date)}</time>
-          </p>
-          {post.updated && (
-            <p>
-              更新日：<time dateTime={post.updated}>{formatDate(post.updated)}</time>
-            </p>
-          )}
-        </div>
+              執筆者
+            </h2>
+            <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2">
+              <Link href={`/authors/${author.slug}`} className="self-start">
+                <SafeImage
+                  src={author.image}
+                  alt={author.name}
+                  width={60}
+                  height={60}
+                  sizes="60px"
+                  className="size-[60px] rounded-full object-cover"
+                />
+              </Link>
+              <div className="contents sm:block">
+                <div className="self-center">
+                  <Link
+                    href={`/authors/${author.slug}`}
+                    className="text-sm font-semibold text-gray-800 hover:underline"
+                  >
+                    {author.name}
+                  </Link>
+                  {authorTitle && <p className="text-xs text-gray-500">{authorTitle}</p>}
+                  {publicationDates}
+                </div>
+                {author.bio && (
+                  <div className="col-span-full sm:mt-2">
+                    <AuthorBio bio={author.bio} />
+                  </div>
+                )}
+              </div>
+            </div>
+          </section>
+        ) : (
+          publicationDates
+        )}
       </div>
 
       {post.faq.length > 0 && (
