@@ -261,18 +261,3 @@ BIP361は、こうした問題に対する一つの提案であり、現時点�
 暗号学的な安全性を確保しながら、既存の所有権や分散性をどのように維持するのか。
 
 ビットコインの耐量子化には、暗号技術の更新にとどまらない、プロトコル全体に関わる課題が残されています。
-
----
-
-## 参考資料
-
-- [Joint statement on post-quantum signature prioritization — Delving Bitcoin](https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166)
-- [Bitcoin Optech Newsletter #434](https://bitcoinops.org/en/newsletters/2026/12/04/)
-- [How much BTC sits behind keys or scripts already on chain — Delving Bitcoin](https://delvingbitcoin.org/t/how-much-btc-sits-behind-keys-or-scripts-already-on-chain-block-975-019/3088)
-- [BIP360: Pay-to-Merkle-Root（P2MR）](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki)
-- [BIP361: Post Quantum Migration and Legacy Signature Sunset](https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki)
-- [SHRINCS: Draft Specification](https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md)
-- [OP_CHECKSHRINCS: A Hash-Based Signature Opcode for Post-Quantum Bitcoin — Blockstream Research](https://blog.blockstream.com/op_checkshrincs-a-hash-based-signature-opcode-for-post-quantum-bitcoin)
-- [FIPS 204: Module-Lattice-Based Digital Signature Standard — NIST](https://csrc.nist.gov/pubs/fips/204/final)
-- [FIPS 205: Stateless Hash-Based Digital Signature Standard — NIST](https://csrc.nist.gov/pubs/fips/205/final)
-- [Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities — The White House](https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-recent-advances-in-cryptographic-and-cybersecurity-capabilities/)
