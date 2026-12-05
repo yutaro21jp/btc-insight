@@ -1,6 +1,6 @@
 import styles from '@/components/BitcoinReference.module.css'
 import { timelineData } from '@/content/bitcoin-history'
-import { bitcoinReference } from '@/lib/bitcoin-reference'
+import { bitcoinReference, blockDateNote } from '@/lib/bitcoin-reference'
 import { pageMetadata, siteName } from '@/lib/site'
 
 const { title, description, path } = bitcoinReference.calendar
@@ -75,7 +75,7 @@ export default function CalendarPage() {
           </ul>
         </section>
       ))}
-      <p className={styles.closing}>ブロックの生成日は協定世界時（UTC）で表記しています。</p>
+      <p className={styles.closing}>{blockDateNote}</p>
     </div>
   )
 }

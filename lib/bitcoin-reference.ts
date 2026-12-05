@@ -1,3 +1,5 @@
+export const blockDateNote = 'ブロックの生成日は協定世界時（UTC）で表記しています。'
+
 export const bitcoinReference = {
   timeline: {
     path: '/timeline',

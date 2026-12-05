@@ -1,4 +1,5 @@
 import { timelineData } from '@/content/bitcoin-history'
+import { blockDateNote } from '@/lib/bitcoin-reference'
 import styles from './BitcoinReference.module.css'
 
 const monthDayFormat = new Intl.DateTimeFormat('ja-JP', {
@@ -51,7 +52,7 @@ export default function Timeline() {
           </ul>
         </details>
       ))}
-      <p className={styles.closing}>ブロックの生成日はUTC基準です。</p>
+      <p className={styles.closing}>{blockDateNote}</p>
     </>
   )
 }
