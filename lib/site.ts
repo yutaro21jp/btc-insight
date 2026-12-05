@@ -17,7 +17,13 @@ export function formatDate(date: string) {
   }).format(new Date(date))
 }
 
-export function pageMetadata(title: string, description: string, pathname: string): Metadata {
+export function pageMetadata(
+  title: string,
+  description: string,
+  pathname: string,
+  image?: { path: string; width: number; height: number; alt: string }
+): Metadata {
+  const imageUrl = image ? absoluteUrl(image.path) : defaultOgImage
   return {
     title,
     description,
@@ -27,10 +33,17 @@ export function pageMetadata(title: string, description: string, pathname: strin
       description,
       url: absoluteUrl(pathname),
       siteName,
-      images: [defaultOgImage],
+      images: image
+        ? [{ url: imageUrl, width: image.width, height: image.height, alt: image.alt }]
+        : [imageUrl],
       type: 'website',
     },
-    twitter: { card: 'summary_large_image', title, description, images: [defaultOgImage] },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: image ? [{ url: imageUrl, alt: image.alt }] : [imageUrl],
+    },
   }
 }
 

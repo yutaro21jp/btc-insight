@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import EmptyPosts from '@/components/EmptyPosts'
 import PostCard from '@/components/PostCard'
-import Timeline from '@/components/Timeline'
+import { bitcoinReference } from '@/lib/bitcoin-reference'
 import { getPosts } from '@/lib/posts'
 
 export default function HomePage() {
@@ -43,7 +43,26 @@ export default function HomePage() {
           ▶︎ ブログ記事をさらに見る
         </Link>
       </div>
-      <Timeline />
+      <nav
+        aria-label="ビットコインの年表と記念日"
+        className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2"
+      >
+        {Object.values(bitcoinReference).map(({ path, title, description }) => (
+          <Link
+            key={path}
+            href={path}
+            className="group block rounded-lg border border-gray-200 p-5 hover:border-amber-600 hover:bg-amber-50"
+          >
+            <span className="flex items-start justify-between gap-3 font-bold text-amber-800 group-hover:underline group-hover:underline-offset-4">
+              {title}
+              <span aria-hidden="true">→</span>
+            </span>
+            <span className="mt-1.5 block text-sm leading-relaxed text-gray-600">
+              {description}
+            </span>
+          </Link>
+        ))}
+      </nav>
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { bitcoinReference } from '@/lib/bitcoin-reference'
 
 export default function Footer() {
   return (
@@ -12,6 +13,13 @@ export default function Footer() {
             <Link href="/blog" className="text-gray-500 hover:text-gray-900">
               記事
             </Link>
+            <div className="flex gap-3 whitespace-nowrap">
+              {Object.values(bitcoinReference).map(({ path, label }) => (
+                <Link key={path} href={path} className="text-gray-500 hover:text-gray-900">
+                  {label}
+                </Link>
+              ))}
+            </div>
             <Link
               href="https://diamondhandscommunity.substack.com/about"
               className="text-gray-500 hover:text-gray-900"

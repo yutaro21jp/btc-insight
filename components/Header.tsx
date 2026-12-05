@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { useState } from 'react'
+import { bitcoinReference } from '@/lib/bitcoin-reference'
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -45,6 +46,13 @@ export default function Header() {
         <nav className="hidden md:flex space-x-6 text-purple-700 text-sm sm:text-base font-medium">
           <Link href="/">ホーム</Link>
           <Link href="/blog">記事</Link>
+          <div className="flex gap-3 whitespace-nowrap">
+            {Object.values(bitcoinReference).map(({ path, label }) => (
+              <Link key={path} href={path}>
+                {label}
+              </Link>
+            ))}
+          </div>
           <Link
             href="https://diamondhandscommunity.substack.com/about"
             target="_blank"
@@ -75,6 +83,13 @@ export default function Header() {
             <Link href="/blog" onClick={() => setIsOpen(false)}>
               記事
             </Link>
+            <div className="flex gap-5 whitespace-nowrap">
+              {Object.values(bitcoinReference).map(({ path, label }) => (
+                <Link key={path} href={path} onClick={() => setIsOpen(false)}>
+                  {label}
+                </Link>
+              ))}
+            </div>
             <Link
               href="https://diamondhandscommunity.substack.com/about"
               target="_blank"
