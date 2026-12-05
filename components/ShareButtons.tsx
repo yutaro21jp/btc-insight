@@ -13,9 +13,7 @@ export default function ShareButtons({ pageUrl, title }: { pageUrl: string; titl
   const shareLinks = [
     {
       name: 'Blogstr',
-      href: 'https://blogstr.net/post',
-      label: '記事のURLをコピーしてBlogstrの投稿画面を開く',
-      onClick: copyUrl,
+      href: 'https://blogstr.net/post/?title=' + encodedTitle + '&url=' + encodedUrl,
       logo: (
         <Image
           src="/images/common/blogstr-share-icon.png"
@@ -73,13 +71,9 @@ export default function ShareButtons({ pageUrl, title }: { pageUrl: string; titl
       href:
         'https://social-plugins.line.me/lineit/share?url=' + encodedUrl + '&text=' + encodedTitle,
       logo: (
-        <Image
-          src="/images/common/line-brand-icon.png"
-          alt=""
-          width={40}
-          height={40}
-          className="size-10 shrink-0 md:size-5"
-        />
+        <span className="grid size-5 shrink-0 place-items-center rounded-[3px] bg-[#06c755]">
+          <Image src="/images/common/line-share-icon.png" alt="" width={13} height={13} />
+        </span>
       ),
     },
   ]
@@ -95,17 +89,15 @@ export default function ShareButtons({ pageUrl, title }: { pageUrl: string; titl
 
   return (
     <div className="mt-6">
-      <div role="group" aria-label="記事をシェア" className="grid max-w-sm grid-cols-3 gap-2">
-        {shareLinks.map(({ name, href, logo, label, onClick }) => (
+      <div role="group" aria-label="記事をシェア" className="grid w-full grid-cols-3 gap-2">
+        {shareLinks.map(({ name, href, logo }) => (
           <a
             key={name}
             href={href}
             target="_blank"
             rel="noopener noreferrer"
             className={shareButtonClassName}
-            aria-label={label ?? name + 'で共有'}
-            title={label}
-            onClick={onClick}
+            aria-label={name + 'で共有'}
           >
             {logo}
             {name}
