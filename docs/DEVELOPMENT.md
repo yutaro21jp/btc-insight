@@ -36,9 +36,6 @@ author: yutaro
 categories:
   - name: 基礎知識
     slug: basics
-tags:
-  - name: Bitcoin
-    slug: bitcoin
 draft: true
 ---
 
@@ -51,8 +48,9 @@ draft: true
 - `draft: false` を明示した記事だけが公開対象です。省略した場合は下書きになります。
 - 下書きは記事ページ・一覧・カテゴリ・タグ・関連記事・サイトマップに含まれません。
 - **公開Repo内のファイルは下書きも閲覧できます。機密情報は置かないでください。**
-- `date` は `YYYY-MM-DD` 形式です。表示順に使用し、予約公開の機能はありません。
-- 任意で `updated`、`image`、`imageAlt`、`showImage`、`author`、`categories`、`tags`、`series`、`faq` を設定できます。未知の項目や不正な値は検証エラーになります。
+- `date` は `YYYY-MM-DD` 形式です。記事一覧には公開日が新しい順に並びます。
+- 同じ日に複数の記事を公開するときは `publishedAt: '2026-11-06T14:30:00+07:00'` で時刻を指定できます。日付は `date` と揃えます。同じ日では時刻のある記事が新着順に先に並びます。同時刻の記事と時刻のない記事は、それぞれファイル名順です。公開は `draft: false` とデプロイで行います。
+- 任意で `publishedAt`、`updated`、`image`、`imageAlt`、`showImage`、`author`、`categories`、`tags`、`series`、`faq` を設定できます。未知の項目や不正な値は検証エラーになります。
 - ビットコイン入門シリーズの記事には `series: { slug: bitcoin-beginners, number: 1 }` を設定します。`number` は記事の回数に合わせます。特集ページでは第1部から第5部の見出しの下に、公開済みの記事が回順で並びます。
 - `updated` は更新日です。`image: /images/posts/bitcoin-basics.webp` でカバー画像を指定できます。画像は `public/images/posts/` に置きます。HTTPS画像も使用できます。
 - `imageAlt` を使うと、カバー画像とSNS共有時のプレビューに画像の説明を付けられます。

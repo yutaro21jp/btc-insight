@@ -6,9 +6,6 @@ author: yutaro
 categories:
   - name: 基礎知識
     slug: basics
-tags:
-  - name: Bitcoin
-    slug: bitcoin
 draft: true
 ---
 

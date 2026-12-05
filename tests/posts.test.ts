@@ -62,6 +62,23 @@ test('sorts deterministically and normalizes quoted/unquoted YAML dates', () => 
   )
 })
 
+test('orders same-day articles by publication time, ahead of those with only a date', () => {
+  withPosts(
+    {
+      'a-date-only.md': article('draft: false\nupdated: "2026-11-10"'),
+      'b-early-morning.md': article('draft: false\npublishedAt: "2026-11-06T01:00:00+07:00"'),
+      'c-earlier.md': article('draft: false\npublishedAt: "2026-11-06T18:00:00+09:00"'),
+      'z-later.md': article('draft: false\npublishedAt: "2026-11-06T10:30:00Z"'),
+      'next-day.md': article('draft: false').replace('2026-11-06', '2026-11-07'),
+    },
+    (dir) =>
+      assert.deepEqual(
+        loadPublishedPosts(dir).map((post) => post.slug),
+        ['next-day', 'z-later', 'c-earlier', 'b-early-morning', 'a-date-only']
+      )
+  )
+})
+
 test('Japanese taxonomy labels and local authors resolve without CMS references', () => {
   withPosts(
     {
@@ -88,6 +105,8 @@ test('invalid metadata fails with the file name, even for a draft', () => {
     'unexpected: true',
     'image: javascript:alert(1)',
     'updated: "2025-01-01"',
+    'publishedAt: "2026-11-07T10:00:00+07:00"',
+    'publishedAt: "2026-11-06T10:00:00"',
   ]) {
     withPosts({ 'broken.md': article(metadata) }, (dir) =>
       assert.throws(() => loadPublishedPosts(dir), /broken\.md/)

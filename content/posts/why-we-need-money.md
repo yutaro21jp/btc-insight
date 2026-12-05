@@ -1,6 +1,7 @@
 ---
 title: 'なぜ人類はお金を必要としたのか？──貨幣の誕生と進化'
 date: '2026-12-05'
+publishedAt: '2026-12-05T17:15:22+07:00'
 description: '分業や物々交換、メンガーの貨幣起源論から、お金がなぜ必要とされ、どんなものが貨幣として選ばれてきたのかを考えます。'
 author: yutaro
 image: /images/posts/why-we-need-money.webp
@@ -11,8 +12,6 @@ categories:
 tags:
   - name: お金
     slug: money
-  - name: Bitcoin
-    slug: bitcoin
 series:
   slug: bitcoin-beginners
   number: 2

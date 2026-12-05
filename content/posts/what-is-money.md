@@ -1,6 +1,7 @@
 ---
 title: 'そもそも、お金とは何なのか？──ビットコインを理解するための第一歩'
 date: '2026-12-05'
+publishedAt: '2026-12-05T10:29:29+07:00'
 description: '交換の手段、価値の尺度、価値の保存。お金の3つの役割と購買力から、ビットコインの仕組みを考えます。'
 author: yutaro
 image: /images/posts/what-is-money.webp
@@ -11,8 +12,6 @@ categories:
 tags:
   - name: お金
     slug: money
-  - name: Bitcoin
-    slug: bitcoin
 series:
   slug: bitcoin-beginners
   number: 1

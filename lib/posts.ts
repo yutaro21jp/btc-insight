@@ -51,6 +51,10 @@ const termsSchema = z
 const frontmatterSchema = z.strictObject({
   title: text,
   date: dateSchema,
+  publishedAt: z.iso
+    .datetime({ offset: true })
+    .refine((value) => Number.isFinite(Date.parse(value)), '有効な公開日時を指定してください')
+    .optional(),
   updated: dateSchema.optional(),
   description: text,
   image: imageSchema.optional(),
@@ -97,6 +101,8 @@ export function loadPublishedPosts(directory = path.join(process.cwd(), 'content
       }
       const metadata = result.data
       if (!content.trim()) throw new Error(`${source}: 記事本文が空です`)
+      if (metadata.publishedAt && !metadata.publishedAt.startsWith(`${metadata.date}T`))
+        throw new Error(`${source}: publishedAt には date と同じ日付を指定してください`)
       if (metadata.updated && metadata.updated < metadata.date)
         throw new Error(`${source}: updated は date 以降の日付にしてください`)
 
@@ -127,7 +133,16 @@ export function loadPublishedPosts(directory = path.join(process.cwd(), 'content
 
   return posts
     .filter((post) => !post.draft)
-    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
+    .sort((a, b) => {
+      const dateOrder = b.date.localeCompare(a.date)
+      if (dateOrder) return dateOrder
+
+      const timeOrder =
+        a.publishedAt && b.publishedAt
+          ? Date.parse(b.publishedAt) - Date.parse(a.publishedAt)
+          : Number(Boolean(b.publishedAt)) - Number(Boolean(a.publishedAt))
+      return timeOrder || a.slug.localeCompare(b.slug)
+    })
 }
 
 export function getPosts() {
