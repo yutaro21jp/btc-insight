@@ -5,7 +5,6 @@ import AuthorBio from '@/components/AuthorBio'
 import Markdown from '@/components/Markdown'
 import Newsletter from '@/components/Newsletter'
 import PostCard from '@/components/PostCard'
-import PostTitle from '@/components/PostTitle'
 import SafeImage from '@/components/SafeImage'
 import ShareButtons from '@/components/ShareButtons'
 import { bitcoinBeginnerSeries } from '@/lib/bitcoin-beginner-series'
@@ -157,7 +156,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         </p>
       )}
       <h1 className="mb-4 text-2xl font-bold leading-snug [word-break:auto-phrase] sm:text-3xl">
-        <PostTitle title={post.title} />
+        {post.title}
       </h1>
       {post.showImage && post.image && (
         <SafeImage

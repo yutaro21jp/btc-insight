@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import styles from '@/components/BitcoinReference.module.css'
-import PostTitle from '@/components/PostTitle'
 import SafeImage from '@/components/SafeImage'
 import { bitcoinBeginnerSeries, getBitcoinBeginnerSeriesParts } from '@/lib/bitcoin-beginner-series'
 import { pageMetadata, siteName } from '@/lib/site'
@@ -48,7 +47,7 @@ export default function BitcoinBeginnerSeriesPage() {
                           第{number}回
                         </p>
                         <h3 className="mt-1 text-xl font-bold leading-snug [word-break:auto-phrase] group-hover:underline group-hover:underline-offset-4">
-                          <PostTitle title={post.title} />
+                          {post.title}
                         </h3>
                         <p className="mt-2 text-sm leading-relaxed text-gray-600">
                           {post.description}

@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import PostTitle from '@/components/PostTitle'
 import SafeImage from '@/components/SafeImage'
 import type { Post } from '@/lib/posts'
 import { formatDate } from '@/lib/site'
@@ -26,7 +25,7 @@ export default function PostCard({ post, compact = false }: { post: Post; compac
         <Heading
           className={`${compact ? 'text-base' : 'text-lg'} font-bold mt-1 [word-break:auto-phrase]`}
         >
-          <PostTitle title={post.title} />
+          {post.title}
         </Heading>
         {compact && <p className="text-sm text-gray-600 mt-2 line-clamp-2">{post.description}</p>}
       </div>
