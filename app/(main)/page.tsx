@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import BitcoinBeginnerSeriesBanner from '@/components/BitcoinBeginnerSeriesBanner'
 import EmptyPosts from '@/components/EmptyPosts'
@@ -66,6 +67,26 @@ export default function HomePage() {
           </Link>
         ))}
       </nav>
+      <div className="mt-10 text-center">
+        <p className="mb-4 text-[13px] leading-relaxed text-gray-600">
+          いいなと思ったら応援しよう！
+        </p>
+        <a
+          href="https://satssupport.app/t/WnluRoWMMJSw"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex max-w-full items-center justify-center gap-2.5 rounded-xl border border-gray-200 bg-white px-[17px] py-3.5 text-sm font-bold text-gray-800 shadow-sm hover:border-amber-600 hover:bg-amber-50"
+        >
+          <Image
+            src="/images/common/sats-support-bitcoin.svg"
+            alt=""
+            width={24}
+            height={24}
+            className="shrink-0"
+          />
+          <span>ビットコインで応援する</span>
+        </a>
+      </div>
     </div>
   )
 }
