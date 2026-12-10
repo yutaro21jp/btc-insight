@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { bitcoinContentLinks } from '@/lib/bitcoin-content'
 
@@ -7,6 +8,26 @@ const footerLinkClass =
 export default function Footer() {
   return (
     <footer className="mt-12">
+      <div className="mx-auto mb-12 max-w-7xl px-4 text-center">
+        <p className="mb-4 text-[13px] leading-relaxed text-gray-600">
+          いいなと思ったら応援しよう！
+        </p>
+        <a
+          href="https://satssupport.app/t/WnluRoWMMJSw"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex max-w-full items-center justify-center gap-2.5 rounded-xl border border-gray-200 bg-white px-[17px] py-3.5 text-sm font-bold text-gray-800 shadow-sm hover:border-amber-600 hover:bg-amber-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-800"
+        >
+          <Image
+            src="/images/common/sats-support-bitcoin.svg"
+            alt=""
+            width={24}
+            height={24}
+            className="shrink-0"
+          />
+          <span>ビットコインで応援する</span>
+        </a>
+      </div>
       <p className="mx-auto max-w-7xl px-4 pb-6 text-center text-sm leading-relaxed text-gray-600">
         記事やサイトへのご指摘、テーマや企画のアイデアは、
         <Link
