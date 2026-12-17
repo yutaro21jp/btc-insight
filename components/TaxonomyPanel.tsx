@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import type { Term } from '@/lib/posts'
 
 function TermLinks({ kind, terms }: { kind: 'categories' | 'tags'; terms: Term[] }) {
@@ -30,7 +30,7 @@ export default function TaxonomyPanel({
   children: ReactNode
 }) {
   const [limit, setLimit] = useState(8)
-  const [stop, setStop] = useState<number | null>(null)
+  const [openOffset, setOpenOffset] = useState<number | null>(null)
   const panel = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -46,10 +46,18 @@ export default function TaxonomyPanel({
     }
   }, [])
 
-  const expanded = stop !== null && tags.length > limit
+  const expanded = openOffset !== null && tags.length > limit
   return (
-    <aside className={expanded ? 'self-start' : 'self-stretch'}>
-      <div ref={panel} className="space-y-4 lg:[@media(min-height:600px)]:sticky top-8">
+    <aside>
+      <div
+        ref={panel}
+        className={
+          expanded
+            ? 'space-y-4 lg:[@media(min-height:600px)]:mt-[var(--open-offset)]'
+            : 'space-y-4 lg:[@media(min-height:600px)]:sticky top-8'
+        }
+        style={expanded ? ({ '--open-offset': `${openOffset}px` } as CSSProperties) : undefined}
+      >
         {children}
         <div className="rounded-lg bg-gray-100 p-6 space-y-6">
           {categories.length > 0 && (
@@ -67,9 +75,9 @@ export default function TaxonomyPanel({
                   className="group mt-2"
                   onToggle={(event) => {
                     const box = panel.current
-                    if (!event.currentTarget.open || !box) return setStop(null)
-                    // Limit sticky travel to the current position so opening never jumps back to the start.
-                    setStop(
+                    if (!event.currentTarget.open || !box) return setOpenOffset(null)
+                    // Keep the opening position in document flow, without sticking in either direction.
+                    setOpenOffset(
                       box.getBoundingClientRect().top -
                         box.parentElement!.getBoundingClientRect().top
                     )
@@ -103,7 +111,6 @@ export default function TaxonomyPanel({
           )}
         </div>
       </div>
-      {expanded && <div aria-hidden="true" className="hidden lg:block" style={{ height: stop }} />}
     </aside>
   )
 }
