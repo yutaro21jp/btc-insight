@@ -174,6 +174,20 @@ export function getAllTerms(key: 'categories' | 'tags'): Term[] {
   return [...terms.values()].sort((a, b) => a.name.localeCompare(b.name, 'ja'))
 }
 
+export function rankTags(posts: Pick<Post, 'tags'>[] = getPosts()): Term[] {
+  const counts = new Map<string, { term: Term; count: number }>()
+  for (const post of posts) {
+    for (const term of post.tags) {
+      const entry = counts.get(term.slug)
+      if (entry) entry.count++
+      else counts.set(term.slug, { term, count: 1 })
+    }
+  }
+  return [...counts.values()]
+    .sort((a, b) => b.count - a.count || a.term.name.localeCompare(b.term.name, 'ja'))
+    .map(({ term }) => term)
+}
+
 export function getPostsByTerm(key: 'categories' | 'tags', slug: string) {
   return getPosts().filter((post) => post[key].some((term) => term.slug === slug))
 }

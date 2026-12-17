@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
-import { loadPublishedPosts } from '../lib/posts'
+import { loadPublishedPosts, rankTags } from '../lib/posts'
 import { serializeJsonLd } from '../lib/site'
 
 function withPosts(files: Record<string, string>, check: (directory: string) => void) {
@@ -138,4 +138,16 @@ test('JSON-LD preserves text while escaping closing script tags', () => {
   const json = serializeJsonLd(value)
   assert.ok(!json.includes('<'))
   assert.deepEqual(JSON.parse(json), value)
+})
+
+test('sidebar tags are unique and ordered by article count, then Japanese name', () => {
+  const money = { name: 'お金', slug: 'money' }
+  const tagA = { name: 'あ', slug: 'a' }
+  const tagB = { name: 'い', slug: 'b' }
+  assert.deepEqual(rankTags([{ tags: [tagB, money] }, { tags: [tagA, { ...money }] }]), [
+    money,
+    tagA,
+    tagB,
+  ])
+  assert.deepEqual(rankTags([]), [])
 })
