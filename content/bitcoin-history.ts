@@ -4,6 +4,7 @@ type TimelineEvent = {
   dateLabel?: string
   monthDay?: `${number}-${number}`
   includeInCalendar?: boolean
+  relatedPostSlug?: string
 }
 
 export const timelineData: { year: string; events: TimelineEvent[] }[] = [
@@ -115,6 +116,7 @@ export const timelineData: { year: string; events: TimelineEvent[] }[] = [
         monthDay: '12-18',
         includeInCalendar: true,
         title: 'HODLデー',
+        relatedPostSlug: 'hodl-day',
         description:
           'BitcoinTalkに「I AM HODLING」という投稿が掲載される。「HOLDING」の打ち間違いをきっかけに、ビットコインを持ち続けることを指す「HODL」が広まった。',
       },

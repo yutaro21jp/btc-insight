@@ -1,3 +1,5 @@
+import Link from 'next/link'
+import { getPostBySlug } from '@/lib/posts'
 import styles from '@/components/BitcoinReference.module.css'
 import { timelineData } from '@/content/bitcoin-history'
 import { bitcoinReference, blockDateNote } from '@/lib/bitcoin-reference'
@@ -14,8 +16,8 @@ export const metadata = pageMetadata(`${title} | ${siteName}`, description, path
 
 const anniversaries = timelineData
   .flatMap(({ year, events }) =>
-    events.flatMap(({ monthDay, includeInCalendar, title, description }) =>
-      monthDay && includeInCalendar ? [{ year, monthDay, title, description }] : []
+    events.flatMap(({ monthDay, includeInCalendar, title, description, relatedPostSlug }) =>
+      monthDay && includeInCalendar ? [{ year, monthDay, title, description, relatedPostSlug }] : []
     )
   )
   .sort((a, b) => a.monthDay.localeCompare(b.monthDay) || a.year.localeCompare(b.year))
@@ -56,7 +58,8 @@ export default function CalendarPage() {
             <span className={styles.periodUnit}>月</span>
           </h2>
           <ul className={styles.periodBody}>
-            {events.map(({ monthDay, year, title, description }) => {
+            {events.map(({ monthDay, year, title, description, relatedPostSlug }) => {
+              const post = relatedPostSlug && getPostBySlug(relatedPostSlug)
               const date = `${year}-${monthDay}`
 
               return (
@@ -68,6 +71,14 @@ export default function CalendarPage() {
                   <div>
                     <h3>{title}</h3>
                     <p>{description}</p>
+                    {post && (
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-amber-800 hover:underline underline-offset-4"
+                      >
+                        {title}の由来を読む <span aria-hidden="true">→</span>
+                      </Link>
+                    )}
                   </div>
                 </li>
               )
