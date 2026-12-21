@@ -54,7 +54,10 @@ draft: true
 - ビットコイン入門シリーズの記事には `series: { slug: bitcoin-beginners, number: 1 }` を設定します。`number` は記事の回数に合わせます。特集ページでは第1部から第5部の見出しの下に、公開済みの記事が回順で並びます。
 - `updated` は更新日です。`image: /images/posts/bitcoin-basics.webp` でカバー画像を指定できます。画像は `public/images/posts/` に置きます。HTTPS画像も使用できます。
 - `imageAlt` を使うと、カバー画像とSNS共有時のプレビューに画像の説明を付けられます。
-- 入門シリーズのアイキャッチは、第1回の画像（`public/images/posts/what-is-money.webp`）を見本に、手描きのアニメ風のタッチと塗りの質感を揃えます。題材や色合いは各回の本文に合わせます。文字を入れず、16:9のWebP（標準1200×675）で保存します。
+- 入門シリーズのアイキャッチは、第1回（`public/images/posts/what-is-money.webp`）の手描きアニメ調を基本とし、次の手順で質感を揃えます。
+  1. 毎回、場面に近い初期の見本を1枚選び、実際の画像を生成時に添付します。屋外は[第5回](../public/images/posts/money-and-wealth.webp)、静物・手元は[第9回](../public/images/posts/what-is-sound-money.webp)、室内の人物は[第12回](../public/images/posts/how-money-is-created.webp)を使います。直近の回を次の見本にすると少しずつ画風が変わるため、参照先は固定します。
+  2. 見本からは細い手描きの線、紙の粒子、マットな筆跡、自然光の下での中間色と影の濃さを引き継ぎます。髪や木材、布の深い色を残し、白っぽい薄塗りや過度な光沢、強い発光を避けます。人物や小物、季節、構図は各記事の内容に合わせます。第3部で舞台の指定がない場合は、第21・22回の中欧の街並みを参考にします。画風の見本に写る建物や服装はそのまま引き継がず、舞台を別途指定します。
+  3. 文字やロゴを入れず、16:9のWebP（標準1200×675）で保存します。原寸で筆跡と `imageAlt` との一致を確認し、一覧の大きさでも初期の見本と並べます。白くかすんでいないか、彩度や光だけが突出していないか、隣の回と構図が重なっていないかを確認し、違和感があれば作り直します。
 - `showImage: false` にすると、カバー画像を記事本文の先頭に表示しません。
 - `categories` と `tags` は `name`（表示名）と `slug`（URL）の配列です。`slug` には半角英小文字・数字・ハイフンを使います。例えば `name: 基礎知識`、`slug: basics` は `/categories/basics` になります。同じ分類には同じ名前とslugを使ってください。表示名を変更してもURLを維持できます。
 - `author` を使う場合は `content/authors.json` のキーを指定します。名前・画像に加え、略歴 (`bio`)、肩書き (`title`)、所属 (`organization`)、拠点 (`location`)、専門領域 (`expertise`)、実績 (`achievements`)、資格 (`credentials`)、SNS (`socialLinks`) を設定できます。SNSは `nostr`、`x`、`github` のHTTPS URLを指定します。
