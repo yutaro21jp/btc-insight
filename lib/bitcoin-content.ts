@@ -8,7 +8,8 @@ export const bitcoinBeginnerSeries = {
 }
 
 export const bitcoinContentLinks = [
-  { path: bitcoinBeginnerSeries.path, label: '入門シリーズ' },
+  bitcoinReference.glossary,
+  { ...bitcoinBeginnerSeries, label: '入門シリーズ' },
   bitcoinReference.timeline,
   bitcoinReference.calendar,
 ]
