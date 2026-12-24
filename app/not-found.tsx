@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <>
       <Header />
-      <main>
+      <main className="px-4">
         <NotFoundContent />
       </main>
       <Footer />
