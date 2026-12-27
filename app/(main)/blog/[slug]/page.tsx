@@ -114,7 +114,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       : []),
   ]
   const publicationDates = (
-    <div className="text-sm text-gray-500">
+    <div className="text-sm text-muted">
       <p>
         公開日：<time dateTime={post.date}>{formatDate(post.date)}</time>
       </p>
@@ -132,16 +132,16 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm text-gray-600">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm text-muted">
         <nav aria-label="パンくずリスト" className="flex flex-wrap items-center gap-2">
           {breadcrumbs.slice(0, -1).map((item, index) => (
             <span key={item.href} className="flex items-center gap-2">
               {index > 0 && (
-                <span aria-hidden="true" className="text-gray-400">
+                <span aria-hidden="true" className="text-muted">
                   /
                 </span>
               )}
-              <Link href={item.href} className="hover:text-amber-800 hover:underline">
+              <Link href={item.href} className="hover:text-accent hover:underline">
                 {item.name}
               </Link>
             </span>
@@ -150,17 +150,17 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <time dateTime={post.date}>{formatDate(post.date)}</time>
       </div>
       {beginnerEpisode && (
-        <p className="mb-2 flex flex-wrap items-center gap-x-3 text-sm text-gray-600">
+        <p className="mb-2 flex flex-wrap items-center gap-x-3 text-sm text-muted">
           <Link
             href={bitcoinBeginnerSeries.path + '#episode-' + beginnerEpisode.number}
-            className="font-semibold text-amber-800 underline underline-offset-4"
+            className="font-semibold text-accent underline underline-offset-4"
           >
             {bitcoinBeginnerSeries.title}
           </Link>
           <span>第{beginnerEpisode.number}回</span>
         </p>
       )}
-      <h1 className="mb-5 text-2xl font-bold leading-snug text-gray-900 [text-wrap:balance] [word-break:auto-phrase] [overflow-wrap:anywhere] sm:text-3xl sm:leading-snug">
+      <h1 className="mb-5 text-2xl font-bold leading-snug text-heading [text-wrap:balance] [word-break:auto-phrase] [overflow-wrap:anywhere] sm:text-3xl sm:leading-snug">
         {post.title}
       </h1>
       {post.showImage && post.image && (
@@ -171,10 +171,10 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           height={450}
           sizes="(min-width: 768px) 768px, 100vw"
           loading="eager"
-          className="rounded-lg w-full h-auto mb-6 bg-gray-100"
+          className="rounded-lg w-full h-auto mb-6 bg-inset"
         />
       )}
-      <article className="text-gray-800 text-[1.0625rem] leading-[1.85] sm:text-lg sm:leading-[1.85] [overflow-wrap:anywhere]">
+      <article className="text-ink text-[1.0625rem] leading-[1.85] sm:text-lg sm:leading-[1.85] [overflow-wrap:anywhere]">
         <Markdown withContents>{post.body}</Markdown>
       </article>
       {beginnerEpisode && <SeriesNavigation number={beginnerEpisode.number} />}
@@ -183,11 +183,11 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         {author ? (
           <section
             aria-labelledby="post-author-heading"
-            className="relative rounded-lg border border-gray-200 px-3 pb-4 pt-5 max-[359px]:px-2 sm:px-5 sm:pb-5"
+            className="relative rounded-lg border border-line px-3 pb-4 pt-5 max-[359px]:px-2 sm:px-5 sm:pb-5"
           >
             <h2
               id="post-author-heading"
-              className="absolute -top-2.5 left-3 bg-white px-2 text-sm font-semibold leading-5 text-gray-700 sm:left-4"
+              className="absolute -top-2.5 left-3 bg-canvas px-2 text-sm font-semibold leading-5 text-secondary sm:left-4"
             >
               執筆者
             </h2>
@@ -206,11 +206,11 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                 <div className="self-center">
                   <Link
                     href={`/authors/${author.slug}`}
-                    className="text-sm font-semibold text-gray-800 hover:underline"
+                    className="text-sm font-semibold text-ink hover:underline"
                   >
                     {author.name}
                   </Link>
-                  {authorTitle && <p className="text-xs text-gray-500">{authorTitle}</p>}
+                  {authorTitle && <p className="text-xs text-muted">{authorTitle}</p>}
                   {publicationDates}
                 </div>
                 {author.bio && (
@@ -227,16 +227,16 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       </div>
 
       {post.faq.length > 0 && (
-        <section className="mt-10 bg-gray-50 border border-gray-200 rounded-lg p-6">
-          <h2 className="text-2xl font-bold mb-4 text-gray-800">よくある質問</h2>
+        <section className="mt-10 bg-panel border border-line rounded-lg p-6">
+          <h2 className="text-2xl font-bold mb-4 text-ink">よくある質問</h2>
           <div className="space-y-4">
             {post.faq.map((faq) => (
               <div
                 key={faq.question}
-                className="p-4 bg-white rounded border border-gray-200 shadow-sm"
+                className="p-4 bg-surface rounded border border-line shadow-sm"
               >
-                <p className="font-semibold text-gray-900">Q. {faq.question}</p>
-                <p className="mt-2 text-gray-700 leading-relaxed">A. {faq.answer}</p>
+                <p className="font-semibold text-heading">Q. {faq.question}</p>
+                <p className="mt-2 text-secondary leading-relaxed">A. {faq.answer}</p>
               </div>
             ))}
           </div>
@@ -244,12 +244,12 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       )}
       {post.categories.length > 0 && (
         <div className="mt-10 flex items-center flex-wrap gap-2">
-          <span className="text-sm font-semibold text-gray-700 mr-2">カテゴリ：</span>
+          <span className="text-sm font-semibold text-secondary mr-2">カテゴリ：</span>
           {post.categories.map((term) => (
             <Link
               key={term.slug}
               href={`/categories/${encodeURIComponent(term.slug)}`}
-              className="bg-amber-50 text-amber-900 px-3 py-1 rounded-full text-sm hover:bg-amber-100 transition"
+              className="bg-tint text-emphasis px-3 py-1 rounded-full text-sm hover:bg-highlight transition"
             >
               {term.name}
             </Link>
@@ -258,12 +258,12 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       )}
       {post.tags.length > 0 && (
         <div className="mt-4 flex items-center flex-wrap gap-2">
-          <span className="text-sm font-semibold text-gray-700 mr-2">タグ：</span>
+          <span className="text-sm font-semibold text-secondary mr-2">タグ：</span>
           {post.tags.map((term) => (
             <Link
               key={term.slug}
               href={`/tags/${encodeURIComponent(term.slug)}`}
-              className="bg-white border text-gray-700 px-3 py-1 rounded-full text-sm hover:border-amber-500 transition"
+              className="bg-surface border text-secondary px-3 py-1 rounded-full text-sm hover:border-amber-500 transition"
             >
               {term.name}
             </Link>
@@ -273,7 +273,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       <ShareButtons key={post.slug} pageUrl={pageUrl} title={post.title} />
       {relatedPosts.length > 0 && (
         <section className="mt-12">
-          <h2 className="text-2xl font-bold mb-4 text-gray-800">関連記事</h2>
+          <h2 className="text-2xl font-bold mb-4 text-ink">関連記事</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {relatedPosts.map((related) => (
               <PostCard key={related.slug} post={related} compact />

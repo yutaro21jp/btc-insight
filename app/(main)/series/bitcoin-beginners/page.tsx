@@ -20,7 +20,7 @@ export default function BitcoinBeginnerSeriesPage() {
       <nav
         aria-label="各部の目次"
         id="parts"
-        className="mt-6 scroll-mt-4 rounded-lg bg-amber-50 p-2 sm:p-3"
+        className="mt-6 scroll-mt-4 rounded-lg bg-tint p-2 sm:p-3"
       >
         <ul className="grid gap-1 sm:grid-cols-2">
           {parts
@@ -29,38 +29,38 @@ export default function BitcoinBeginnerSeriesPage() {
               <li key={part}>
                 <a
                   href={'#part-' + part}
-                  className="flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm leading-relaxed text-gray-800 hover:bg-amber-100"
+                  className="flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm leading-relaxed text-ink hover:bg-highlight"
                 >
-                  <span className="shrink-0 font-bold text-amber-800">第{part}部</span>
+                  <span className="shrink-0 font-bold text-accent">第{part}部</span>
                   {title}
                 </a>
               </li>
             ))}
         </ul>
       </nav>
-      <div className="mt-8 divide-y divide-gray-200 border-y border-gray-200">
+      <div className="mt-8 divide-y divide-line border-y border-line">
         {parts.map(({ part, title, articles }) => (
           <section key={part} aria-labelledby={`part-${part}`} className="py-4 sm:py-5">
             <div className="flex items-baseline justify-between gap-3">
               <h2
                 id={`part-${part}`}
-                className="scroll-mt-6 text-lg font-bold leading-snug text-amber-800 sm:text-xl"
+                className="scroll-mt-6 text-lg font-bold leading-snug text-accent sm:text-xl"
               >
                 第{part}部：{title}
               </h2>
               {articles.length === 0 ? (
-                <p className="shrink-0 text-sm text-gray-600">準備中</p>
+                <p className="shrink-0 text-sm text-muted">準備中</p>
               ) : (
                 <a
                   href="#parts"
-                  className="shrink-0 py-2 text-sm text-gray-600 hover:text-amber-800 hover:underline"
+                  className="shrink-0 py-2 text-sm text-muted hover:text-accent hover:underline"
                 >
                   目次へ ↑
                 </a>
               )}
             </div>
             {articles.length > 0 && (
-              <ol className="mt-4 divide-y divide-gray-200">
+              <ol className="mt-4 divide-y divide-line">
                 {articles.map(({ post, number }) => (
                   <li
                     key={post.slug}
@@ -78,16 +78,16 @@ export default function BitcoinBeginnerSeriesPage() {
                         width={800}
                         height={450}
                         sizes="(min-width: 928px) 350px, (min-width: 640px) 40vw, 100vw"
-                        className="aspect-video w-full rounded-md bg-amber-50 object-cover"
+                        className="aspect-video w-full rounded-md bg-tint object-cover"
                       />
                       <div>
-                        <p className="text-sm font-semibold tabular-nums text-gray-600">
+                        <p className="text-sm font-semibold tabular-nums text-muted">
                           第{number}回
                         </p>
                         <h3 className="mt-1 text-lg sm:text-xl font-bold leading-snug [text-wrap:pretty] [word-break:auto-phrase] [overflow-wrap:anywhere] group-hover:underline group-hover:underline-offset-4">
                           {post.title}
                         </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-gray-600">
+                        <p className="mt-2 text-sm leading-relaxed text-muted">
                           {post.description}
                         </p>
                       </div>

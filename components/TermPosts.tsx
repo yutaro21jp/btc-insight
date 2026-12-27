@@ -33,9 +33,9 @@ export default function TermPosts({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbs) }}
       />
-      <h1 className="mb-2 flex flex-wrap items-baseline gap-x-3 text-2xl font-bold text-gray-900 sm:text-3xl lg:mb-6">
+      <h1 className="mb-2 flex flex-wrap items-baseline gap-x-3 text-2xl font-bold text-heading sm:text-3xl lg:mb-6">
         {term.name}
-        <span className="text-sm font-normal text-gray-600">{posts.length}件</span>
+        <span className="text-sm font-normal text-muted">{posts.length}件</span>
       </h1>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-8">
         <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6 content-start">

@@ -22,7 +22,7 @@ function TermLinks({
           onNavigate={onNavigate}
           prefetch={onNavigate ? false : undefined}
           href={`/${kind}/${encodeURIComponent(term.slug)}`}
-          className="rounded-full border bg-white px-3 py-1 text-sm text-gray-700 transition hover:border-orange-400 [overflow-wrap:anywhere]"
+          className="rounded-full border bg-surface px-3 py-1 text-sm text-secondary transition hover:border-orange-400 [overflow-wrap:anywhere]"
         >
           {term.name}
         </Link>
@@ -58,7 +58,7 @@ function TagPicker({ tags, ref }: { tags: Term[]; ref: Ref<TagPickerHandle> }) {
     <dialog
       ref={dialog}
       aria-labelledby="tag-picker-title"
-      className="mx-auto mt-[max(1rem,calc(50dvh-18rem))] w-[calc(100%-2rem)] max-w-2xl max-h-none rounded-xl bg-white p-0 text-gray-900 shadow-xl backdrop:bg-gray-950/45"
+      className="mx-auto mt-[max(1rem,calc(50dvh-18rem))] w-[calc(100%-2rem)] max-w-2xl max-h-none rounded-xl bg-surface p-0 text-heading shadow-xl backdrop:bg-gray-950/45"
       onClose={() => setQuery('')}
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close()
@@ -73,7 +73,7 @@ function TagPicker({ tags, ref }: { tags: Term[]; ref: Ref<TagPickerHandle> }) {
             <button
               type="button"
               aria-label="閉じる"
-              className="-mr-2 grid size-10 shrink-0 place-items-center rounded-full text-gray-600 hover:bg-gray-100"
+              className="-mr-2 grid size-10 shrink-0 place-items-center rounded-full text-muted hover:bg-inset"
               onClick={() => dialog.current?.close()}
             >
               <svg
@@ -93,26 +93,26 @@ function TagPicker({ tags, ref }: { tags: Term[]; ref: Ref<TagPickerHandle> }) {
               type="search"
               aria-label="タグ名で絞り込む"
               placeholder="タグ名で絞り込む"
-              className="h-11 min-w-0 flex-1 rounded-lg border border-gray-300 px-3 text-base placeholder:text-gray-500"
+              className="h-11 min-w-0 flex-1 rounded-lg border border-control px-3 text-base placeholder:text-muted"
               value={query}
               onChange={(event) => {
                 setQuery(event.target.value)
                 results.current?.scrollTo(0, 0)
               }}
             />
-            <span role="status" className="text-sm tabular-nums text-gray-600">
+            <span role="status" className="text-sm tabular-nums text-muted">
               {matches.length}件
             </span>
           </div>
         </div>
         <div
           ref={results}
-          className="overflow-y-auto overscroll-contain scroll-py-2 px-5 pt-1 pb-6 sm:px-7 sm:pb-7 [&_a]:py-2 [&_a:hover]:bg-amber-50"
+          className="overflow-y-auto overscroll-contain scroll-py-2 px-5 pt-1 pb-6 sm:px-7 sm:pb-7 [&_a]:py-2 [&_a:hover]:bg-tint"
         >
           {matches.length > 0 ? (
             <TermLinks kind="tags" terms={matches} onNavigate={() => dialog.current?.close()} />
           ) : (
-            <p className="text-sm text-gray-600">一致するタグがありません。</p>
+            <p className="text-sm text-muted">一致するタグがありません。</p>
           )}
         </div>
       </div>
@@ -150,13 +150,13 @@ export default function TaxonomyPanel({
     <>
       <nav
         aria-label="記事を探す"
-        className="order-first flex flex-wrap items-center gap-x-4 border-b pb-1 text-sm font-medium text-gray-700 lg:hidden"
+        className="order-first flex flex-wrap items-center gap-x-4 border-b pb-1 text-sm font-medium text-secondary lg:hidden"
       >
         {categories.map((term) => (
           <Link
             key={term.slug}
             href={`/categories/${term.slug}`}
-            className="flex min-h-11 items-center hover:text-amber-800"
+            className="flex min-h-11 items-center hover:text-accent"
           >
             {term.name}
           </Link>
@@ -166,7 +166,7 @@ export default function TaxonomyPanel({
             type="button"
             aria-haspopup="dialog"
             onClick={openTags}
-            className="ml-auto flex min-h-11 items-center gap-1 font-semibold text-amber-800"
+            className="ml-auto flex min-h-11 items-center gap-1 font-semibold text-accent"
           >
             <svg
               className="size-4"
@@ -187,7 +187,7 @@ export default function TaxonomyPanel({
       <aside>
         <div className="space-y-4 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto lg:[@media(min-height:600px)]:top-8 lg:[@media(min-height:600px)]:max-h-[calc(100dvh-4rem)]">
           {children}
-          <div className="rounded-lg bg-gray-100 p-6 space-y-6">
+          <div className="rounded-lg bg-inset p-6 space-y-6">
             {categories.length > 0 && (
               <div>
                 <h2 className="text-xl font-bold mb-3">カテゴリ</h2>
@@ -202,7 +202,7 @@ export default function TaxonomyPanel({
                   <button
                     type="button"
                     aria-haspopup="dialog"
-                    className="mt-2 flex min-h-10 items-center gap-2 text-sm font-semibold text-amber-900 hover:underline underline-offset-4"
+                    className="mt-2 flex min-h-10 items-center gap-2 text-sm font-semibold text-emphasis hover:underline underline-offset-4"
                     onClick={openTags}
                   >
                     すべてのタグを見る（{tags.length}）
@@ -221,7 +221,7 @@ export default function TaxonomyPanel({
                   href="https://diamondhandscommunity.substack.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-amber-800 hover:underline"
+                  className="text-accent hover:underline"
                 >
                   無料ニュースレターに登録
                 </a>

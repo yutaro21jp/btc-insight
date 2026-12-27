@@ -9,11 +9,11 @@ export default function SeriesNavigation({ number }: { number: number }) {
   return (
     <nav
       aria-label="入門シリーズを読み進める"
-      className="mt-10 overflow-hidden rounded-lg border border-amber-200"
+      className="mt-10 overflow-hidden rounded-lg border border-accent-line"
     >
       <Link
         href={bitcoinBeginnerSeries.path + '#episode-' + number}
-        className="flex items-center justify-between gap-3 bg-amber-50 px-4 py-3 font-bold text-amber-900 hover:underline sm:px-5"
+        className="flex items-center justify-between gap-3 bg-tint px-4 py-3 font-bold text-emphasis hover:underline sm:px-5"
       >
         {bitcoinBeginnerSeries.title}
         <span className="shrink-0 text-sm font-medium">目次へ ↑</span>
@@ -26,12 +26,12 @@ export default function SeriesNavigation({ number }: { number: number }) {
                 <Link
                   href={'/blog/' + entry.post.slug}
                   key={entry.number}
-                  className="group p-4 text-sm leading-relaxed hover:bg-amber-50 sm:p-5"
+                  className="group p-4 text-sm leading-relaxed hover:bg-tint sm:p-5"
                 >
-                  <span className="font-bold text-amber-800">
+                  <span className="font-bold text-accent">
                     {index === 0 ? '← 前の回' : '次の回 →'}　第{entry.number}回
                   </span>
-                  <span className="mt-1 block font-semibold text-gray-900 group-hover:underline">
+                  <span className="mt-1 block font-semibold text-heading group-hover:underline">
                     {entry.post.title}
                   </span>
                 </Link>

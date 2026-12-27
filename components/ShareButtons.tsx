@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { useState } from 'react'
 
 const shareButtonClassName =
-  'inline-flex min-h-12 items-center justify-center gap-1 rounded-md border border-gray-200 bg-white px-1.5 text-xs font-semibold text-gray-700 hover:border-amber-600 hover:bg-amber-50 min-[375px]:gap-2 min-[375px]:px-2.5 min-[375px]:text-sm md:min-h-10'
+  'inline-flex min-h-12 items-center justify-center gap-1 rounded-md border border-line bg-surface px-1.5 text-xs font-semibold text-secondary hover:border-amber-600 hover:bg-tint min-[375px]:gap-2 min-[375px]:px-2.5 min-[375px]:text-sm md:min-h-10'
 
 export default function ShareButtons({ pageUrl, title }: { pageUrl: string; title: string }) {
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'manual'>('idle')
@@ -31,7 +31,7 @@ export default function ShareButtons({ pageUrl, title }: { pageUrl: string; titl
         <svg
           viewBox="0 0 24 24"
           fill="currentColor"
-          className="size-4 shrink-0 text-gray-900"
+          className="size-4 shrink-0 text-heading"
           aria-hidden="true"
         >
           <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.84-6.317-6.109 6.317H.727l8.49-9.71L0 1.154h7.594l4.95 5.359L18.901 1.153zm-.742 19.14L6.67 3.08H4.41l13.17 17.19h2.26z"></path>
@@ -59,7 +59,7 @@ export default function ShareButtons({ pageUrl, title }: { pageUrl: string; titl
         <svg
           viewBox="0 0 24 24"
           fill="currentColor"
-          className="size-4 shrink-0 text-blue-700"
+          className="size-4 shrink-0 text-blue-500"
           aria-hidden="true"
         >
           <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.815c-3.238 0-5.185 1.237-5.185 5.007v2.993z" />
@@ -116,14 +116,14 @@ export default function ShareButtons({ pageUrl, title }: { pageUrl: string; titl
         {copyStatus === 'manual' && 'URL欄からコピーできます。'}
       </span>
       {copyStatus === 'manual' && (
-        <label className="mt-2 block text-sm text-gray-700">
+        <label className="mt-2 block text-sm text-secondary">
           URLを選択してコピー
           <input
             type="text"
             readOnly
             value={pageUrl}
             onFocus={(event) => event.currentTarget.select()}
-            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2"
+            className="mt-1 block w-full rounded-md border border-control px-3 py-2"
           />
         </label>
       )}

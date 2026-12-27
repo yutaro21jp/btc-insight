@@ -90,18 +90,16 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
                 />
               )}
               <div className="min-w-0 flex-1 space-y-2">
-                <h1 id="author-name" className="text-2xl font-bold text-gray-800">
+                <h1 id="author-name" className="text-2xl font-bold text-ink">
                   {author.name}
                 </h1>
                 {hasProfileMeta && (
-                  <p className="text-sm text-gray-600">
+                  <p className="text-sm text-muted">
                     {author.title && <span>{author.title}</span>}
                     {author.organization && (
-                      <span className="ml-2 text-gray-500">({author.organization})</span>
+                      <span className="ml-2 text-muted">({author.organization})</span>
                     )}
-                    {author.location && (
-                      <span className="ml-2 text-gray-500">@{author.location}</span>
-                    )}
+                    {author.location && <span className="ml-2 text-muted">@{author.location}</span>}
                   </p>
                 )}
                 {author.bio && <AuthorBio bio={author.bio} />}
@@ -110,7 +108,7 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
                     {author.expertise.map((item: string, idx: number) => (
                       <span
                         key={idx}
-                        className="bg-orange-50 text-orange-700 border border-orange-200 px-3 py-1 rounded-full text-xs"
+                        className="bg-tint text-accent border border-accent-line px-3 py-1 rounded-full text-xs"
                       >
                         {item}
                       </span>
@@ -125,7 +123,7 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-gray-600 hover:text-gray-900"
+                        className="text-muted hover:text-heading"
                         aria-label={link.name}
                       >
                         <SocialIcon type={link.type} />
@@ -137,8 +135,8 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
             </div>
             {author.achievements?.length > 0 && (
               <div className="mt-4">
-                <h2 className="text-sm font-semibold text-gray-700 mb-2">実績・ハイライト</h2>
-                <ul className="list-disc list-inside text-gray-800 space-y-1">
+                <h2 className="text-sm font-semibold text-secondary mb-2">実績・ハイライト</h2>
+                <ul className="list-disc list-inside text-ink space-y-1">
                   {author.achievements.map((item: string, idx: number) => (
                     <li key={idx}>{item}</li>
                   ))}
@@ -147,12 +145,12 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
             )}
             {author.credentials?.length > 0 && (
               <div className="mt-3">
-                <h2 className="text-sm font-semibold text-gray-700 mb-2">資格・肩書き</h2>
+                <h2 className="text-sm font-semibold text-secondary mb-2">資格・肩書き</h2>
                 <div className="flex flex-wrap gap-2">
                   {author.credentials.map((item: string, idx: number) => (
                     <span
                       key={idx}
-                      className="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-xs"
+                      className="bg-inset text-secondary px-3 py-1 rounded-full text-xs"
                     >
                       {item}
                     </span>

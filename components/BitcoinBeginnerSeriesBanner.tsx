@@ -7,17 +7,17 @@ export default function BitcoinBeginnerSeriesBanner({ className = '' }: { classN
   return (
     <Link
       href={path}
-      className={`group flex items-center justify-between gap-4 rounded-lg border border-amber-200 bg-amber-50 p-5 hover:border-amber-600 ${className}`}
+      className={`group flex items-center justify-between gap-4 rounded-lg border border-accent-line bg-tint p-5 hover:border-amber-600 ${className}`}
     >
       <span>
-        <span className="block font-bold text-amber-900 group-hover:underline group-hover:underline-offset-4">
+        <span className="block font-bold text-emphasis group-hover:underline group-hover:underline-offset-4">
           {title}
         </span>
-        <span className="mt-1 block text-sm leading-relaxed text-gray-700 [word-break:auto-phrase]">
+        <span className="mt-1 block text-sm leading-relaxed text-secondary [word-break:auto-phrase]">
           {description}
         </span>
       </span>
-      <span aria-hidden="true" className="shrink-0 text-amber-800">
+      <span aria-hidden="true" className="shrink-0 text-accent">
         →
       </span>
     </Link>

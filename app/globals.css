@@ -3,13 +3,21 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    @apply bg-canvas text-ink;
+  }
+
+  input {
+    @apply bg-canvas text-ink placeholder:text-muted;
+  }
+
   html:has(dialog:modal) {
     overflow: hidden;
     scrollbar-gutter: stable;
   }
 
   :focus-visible {
-    @apply outline outline-2 outline-offset-4 outline-amber-600;
+    @apply outline outline-2 outline-offset-4 outline-accent;
   }
 }
 
@@ -25,7 +33,7 @@
 
 @layer components {
   .article-heading {
-    @apply mt-12 mb-5 scroll-mt-6 border-b border-amber-400 pb-2 text-xl font-bold leading-relaxed text-gray-900 sm:text-2xl sm:leading-relaxed;
+    @apply mt-12 mb-5 scroll-mt-6 border-b border-heading-rule pb-2 text-xl font-bold leading-relaxed text-heading sm:text-2xl sm:leading-relaxed;
     text-wrap: pretty;
     word-break: auto-phrase;
   }

@@ -74,7 +74,7 @@ export default function CalendarPage() {
                     {post && (
                       <Link
                         href={`/blog/${post.slug}`}
-                        className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-amber-800 hover:underline underline-offset-4"
+                        className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-accent hover:underline underline-offset-4"
                       >
                         {title}の由来を読む <span aria-hidden="true">→</span>
                       </Link>

@@ -3,20 +3,18 @@ import Link from 'next/link'
 import { bitcoinContentLinks } from '@/lib/bitcoin-content'
 
 const footerLinkClass =
-  'inline-flex min-h-9 items-center rounded-sm hover:text-amber-800 hover:underline hover:underline-offset-4'
+  'inline-flex min-h-9 items-center rounded-sm hover:text-accent hover:underline hover:underline-offset-4'
 
 export default function Footer() {
   return (
     <footer className="mt-12">
       <div className="mx-auto mb-12 max-w-7xl px-4 text-center">
-        <p className="mb-4 text-[13px] leading-relaxed text-gray-600">
-          いいなと思ったら応援しよう！
-        </p>
+        <p className="mb-4 text-[13px] leading-relaxed text-muted">いいなと思ったら応援しよう！</p>
         <a
           href="https://satssupport.app/t/WnluRoWMMJSw"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex max-w-full items-center justify-center gap-2.5 rounded-xl border border-gray-200 bg-white px-[17px] py-3.5 text-sm font-bold text-gray-800 shadow-sm hover:border-amber-600 hover:bg-amber-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-800"
+          className="inline-flex max-w-full items-center justify-center gap-2.5 rounded-xl border border-line bg-surface px-[17px] py-3.5 text-sm font-bold text-ink shadow-sm hover:border-amber-600 hover:bg-tint focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           <Image
             src="/images/common/sats-support-bitcoin.svg"
@@ -28,13 +26,13 @@ export default function Footer() {
           <span>ビットコインで応援する</span>
         </a>
       </div>
-      <p className="mx-auto max-w-7xl px-4 pb-6 text-center text-sm leading-relaxed text-gray-600">
+      <p className="mx-auto max-w-7xl px-4 pb-6 text-center text-sm leading-relaxed text-muted [text-wrap:balance] [word-break:auto-phrase]">
         記事やサイトへのご指摘、テーマや企画のアイデアは、
         <Link
           href="https://github.com/yutaro21jp/btc-insight"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-semibold text-amber-800 underline underline-offset-4"
+          className="font-semibold text-accent underline underline-offset-4"
         >
           GitHub
         </Link>
@@ -44,7 +42,7 @@ export default function Footer() {
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-4 sm:px-6 md:flex-row md:justify-between lg:px-8">
           <nav
             aria-label="フッター"
-            className="order-1 flex flex-col items-center gap-3 text-sm text-gray-600 md:order-2 md:items-end lg:flex-row lg:items-center lg:gap-6"
+            className="order-1 flex flex-col items-center gap-3 text-sm text-muted md:order-2 md:items-end lg:flex-row lg:items-center lg:gap-6"
           >
             <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 md:justify-end">
               <li>
@@ -81,7 +79,7 @@ export default function Footer() {
             <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-4">
               <span
                 id="footer-content-label"
-                className="whitespace-nowrap font-semibold text-gray-700"
+                className="whitespace-nowrap font-semibold text-secondary"
               >
                 コンテンツ
               </span>
@@ -99,7 +97,7 @@ export default function Footer() {
               </ul>
             </div>
           </nav>
-          <div className="order-2 text-center text-sm text-gray-600 md:order-1 md:text-left">
+          <div className="order-2 text-center text-sm text-muted md:order-1 md:text-left">
             &copy; {new Date().getFullYear()}{' '}
             <Link href="/" className="hover:underline">
               BTCインサイト

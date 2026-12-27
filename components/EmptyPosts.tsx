@@ -4,8 +4,8 @@ export default function EmptyPosts({
   message?: string
 }) {
   return (
-    <div className="rounded-lg border border-gray-200 bg-gray-50 px-6 py-12 text-center">
-      <p className="text-gray-600">{message}</p>
+    <div className="rounded-lg border border-line bg-panel px-6 py-12 text-center">
+      <p className="text-muted">{message}</p>
     </div>
   )
 }

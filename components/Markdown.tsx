@@ -34,12 +34,12 @@ export default function Markdown({
       skipHtml
       components={{
         nav: ({ children }) => (
-          <details className="my-8 rounded-lg border border-gray-200 bg-gray-50 text-base">
-            <summary className="cursor-pointer px-4 py-3 font-bold text-gray-800 marker:text-amber-700">
+          <details className="my-8 rounded-lg border border-line bg-panel text-base">
+            <summary className="cursor-pointer px-4 py-3 font-bold text-ink marker:text-accent">
               この記事の目次
             </summary>
             <nav aria-label="この記事の目次" className="px-5 pb-3">
-              <ul className="list-disc pl-5 text-sm leading-relaxed marker:text-amber-700 [&_li]:mb-0">
+              <ul className="list-disc pl-5 text-sm leading-relaxed marker:text-accent [&_li]:mb-0">
                 {children}
               </ul>
             </nav>
@@ -52,12 +52,12 @@ export default function Markdown({
           </h2>
         ),
         h3: ({ children }) => (
-          <h3 className="mt-8 mb-4 text-lg font-bold leading-relaxed text-amber-900 sm:text-xl">
+          <h3 className="mt-8 mb-4 text-lg font-bold leading-relaxed text-emphasis sm:text-xl">
             {children}
           </h3>
         ),
         h4: ({ children }) => (
-          <h4 className="text-xl font-bold text-orange-600 mt-6 mb-3">{children}</h4>
+          <h4 className="text-xl font-bold text-accent mt-6 mb-3">{children}</h4>
         ),
         h5: ({ children }) => <h5 className="text-lg font-semibold mt-3 mb-1">{children}</h5>,
         h6: ({ children }) => <h6 className="text-base font-semibold mt-2 mb-1">{children}</h6>,
@@ -92,20 +92,20 @@ export default function Markdown({
           return <p className="mb-5">{children}</p>
         },
         blockquote: ({ children }) => (
-          <blockquote className="border-l-4 border-gray-300 pl-4 py-2 my-4 italic text-lg">
+          <blockquote className="border-l-4 border-control pl-4 py-2 my-4 italic text-lg">
             {children}
           </blockquote>
         ),
         ul: ({ children }) => (
-          <ul className="list-disc list-outside mb-5 pl-6 marker:text-amber-700">{children}</ul>
+          <ul className="list-disc list-outside mb-5 pl-6 marker:text-accent">{children}</ul>
         ),
         ol: ({ children, start }) => (
-          <ol start={start} className="list-decimal list-outside mb-5 pl-6 marker:text-amber-700">
+          <ol start={start} className="list-decimal list-outside mb-5 pl-6 marker:text-accent">
             {children}
           </ol>
         ),
         li: ({ children }) => <li className="mb-2">{children}</li>,
-        hr: () => <hr className="my-10 border-t border-gray-300" />,
+        hr: () => <hr className="my-10 border-t border-line" />,
         pre: ({ children }) => (
           <pre className="my-6 bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm">
             {children}
@@ -118,7 +118,7 @@ export default function Markdown({
           if (href?.startsWith('#section-'))
             return (
               <a
-                className="block py-1.5 text-gray-800 [text-wrap:pretty] [word-break:auto-phrase] hover:text-amber-800 hover:underline"
+                className="block py-1.5 text-ink [text-wrap:pretty] [word-break:auto-phrase] hover:text-accent hover:underline"
                 href={href}
               >
                 {children}
@@ -130,7 +130,7 @@ export default function Markdown({
               href={href}
               target={external ? '_blank' : undefined}
               rel={external ? 'noopener noreferrer' : undefined}
-              className="text-blue-800 underline decoration-blue-300 underline-offset-4 hover:decoration-current [overflow-wrap:anywhere]"
+              className="text-link underline decoration-link-rule underline-offset-4 hover:decoration-current [overflow-wrap:anywhere]"
             >
               {children}
             </a>
@@ -157,13 +157,13 @@ export default function Markdown({
         th: ({ children, style }) => (
           <th
             style={style}
-            className="border border-gray-200 bg-gray-100 px-3 py-2 font-semibold [word-break:keep-all]"
+            className="border border-line bg-inset px-3 py-2 font-semibold [word-break:keep-all]"
           >
             {children}
           </th>
         ),
         td: ({ children, style }) => (
-          <td style={style} className="border border-gray-200 px-3 py-2 align-top">
+          <td style={style} className="border border-line px-3 py-2 align-top">
             {children}
           </td>
         ),

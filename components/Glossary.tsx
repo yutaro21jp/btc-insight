@@ -27,7 +27,7 @@ export default function Glossary() {
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
-            className="absolute left-4 top-3.5 size-5 text-gray-500"
+            className="absolute left-4 top-3.5 size-5 text-muted"
           >
             <circle cx="10" cy="10" r="7" />
             <path d="m15 15 6 6" />
@@ -36,18 +36,18 @@ export default function Glossary() {
             type="search"
             aria-label="用語を検索"
             placeholder="例：秘密鍵、UTXO"
-            className="h-12 w-full rounded-lg border border-gray-300 pl-11 pr-3"
+            className="h-12 w-full rounded-lg border border-control pl-11 pr-3"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
         </div>
-        <span role="status" className="text-sm text-gray-600">
+        <span role="status" className="text-sm text-muted">
           {count}語
         </span>
       </div>
       {groups.length > 0 ? (
         <>
-          <nav aria-label="五十音索引" className="my-5 rounded-lg bg-amber-50 p-2">
+          <nav aria-label="五十音索引" className="my-5 rounded-lg bg-tint p-2">
             <ul className="grid grid-cols-6 gap-y-1 sm:flex">
               {groups.map(({ label }) => (
                 <li
@@ -55,7 +55,7 @@ export default function Glossary() {
                   className={label === '英数字' ? 'col-span-2 sm:flex-[1.5]' : 'sm:flex-1'}
                 >
                   <a
-                    className="grid min-h-11 place-items-center rounded font-bold text-amber-800 hover:bg-amber-100"
+                    className="grid min-h-11 place-items-center rounded font-bold text-accent hover:bg-highlight"
                     href={'#row-' + label}
                   >
                     {label}
@@ -68,28 +68,28 @@ export default function Glossary() {
             <section
               key={label}
               id={'row-' + label}
-              className="scroll-mt-4 border-t border-gray-200 pb-6"
+              className="scroll-mt-4 border-t border-line pb-6"
             >
               <div className="flex items-center justify-between pt-3">
-                <h2 className="text-2xl font-bold text-amber-800">{label}</h2>
-                <a className="py-3 text-sm text-gray-600 hover:underline" href="#index">
+                <h2 className="text-2xl font-bold text-accent">{label}</h2>
+                <a className="py-3 text-sm text-muted hover:underline" href="#index">
                   索引に戻る ↑
                 </a>
               </div>
-              <dl className="divide-y divide-gray-100">
+              <dl className="divide-y divide-line">
                 {entries.map(([name, english, , definition, article]) => (
                   <div key={name} className="grid gap-2 py-5 sm:grid-cols-[30%_1fr] sm:gap-6">
                     <dt className="font-bold text-lg">
                       {name}
-                      <span lang="en" className="block text-sm font-normal text-gray-500">
+                      <span lang="en" className="block text-sm font-normal text-muted">
                         {english}
                       </span>
                     </dt>
-                    <dd className="leading-7 text-gray-700">
+                    <dd className="leading-7 text-secondary">
                       {definition}
                       {article && (
                         <Link
-                          className="mt-1 block w-fit text-sm font-semibold text-amber-800 hover:underline underline-offset-4"
+                          className="mt-1 block w-fit text-sm font-semibold text-accent hover:underline underline-offset-4"
                           aria-label={name + 'の関連記事を読む'}
                           href={'/blog/' + article}
                         >
@@ -106,7 +106,7 @@ export default function Glossary() {
       ) : (
         <p className="my-10 text-center">
           該当する用語がありません。
-          <button className="p-2 text-amber-800 underline" onClick={() => setQuery('')}>
+          <button className="p-2 text-accent underline" onClick={() => setQuery('')}>
             すべて表示
           </button>
         </p>

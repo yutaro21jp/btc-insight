@@ -16,7 +16,7 @@ export default function HomePage() {
   return (
     <>
       <div className="my-7 flex flex-col items-center gap-5 text-center sm:my-9 md:flex-row md:justify-between md:text-left">
-        <h1 className="text-lg min-[360px]:text-xl font-bold leading-relaxed text-gray-900 [text-wrap:balance] [word-break:auto-phrase] lg:text-2xl">
+        <h1 className="text-lg min-[360px]:text-xl font-bold leading-relaxed text-heading [text-wrap:balance] [word-break:auto-phrase] lg:text-2xl">
           <span className="inline-block">ビットコインの最新ニュースを、</span>
           <span className="inline-block">日本語で、わかりやすく。</span>
         </h1>
@@ -34,7 +34,7 @@ export default function HomePage() {
       <div className="text-center mt-8">
         <Link
           href={nextPost ? `/blog#post-${nextPost.slug}` : '/blog'}
-          className="inline-block bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition"
+          className="inline-block bg-heading text-canvas px-6 py-3 rounded-lg hover:bg-secondary transition"
         >
           {nextPost ? '記事をさらに見る →' : '記事一覧を見る →'}
         </Link>
@@ -47,17 +47,15 @@ export default function HomePage() {
           <Link
             key={path}
             href={path}
-            className="group block rounded-lg border border-gray-200 p-5 hover:border-amber-600 hover:bg-amber-50"
+            className="group block rounded-lg border border-line p-5 hover:border-amber-600 hover:bg-tint"
           >
-            <span className="flex items-start justify-between gap-3 font-bold [word-break:auto-phrase] text-amber-800 group-hover:underline group-hover:underline-offset-4">
+            <span className="flex items-start justify-between gap-3 font-bold [word-break:auto-phrase] text-accent group-hover:underline group-hover:underline-offset-4">
               {title}
               <span aria-hidden="true" className="shrink-0">
                 →
               </span>
             </span>
-            <span className="mt-1.5 block text-sm leading-relaxed text-gray-600">
-              {description}
-            </span>
+            <span className="mt-1.5 block text-sm leading-relaxed text-muted">{description}</span>
           </Link>
         ))}
       </nav>

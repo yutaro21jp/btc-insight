@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { themeScript } from '@/lib/theme'
 import './globals.css'
 
 const siteUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'
@@ -42,7 +43,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja">
+    <html lang="ja" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>{children}</body>
     </html>
   )
