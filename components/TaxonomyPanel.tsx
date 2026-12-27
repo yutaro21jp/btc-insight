@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { useEffect, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from 'react'
 import { normalizeSearch } from '@/lib/normalize-search'
 import type { Term } from '@/lib/posts'
 
@@ -31,13 +31,10 @@ function TermLinks({
   )
 }
 
-function TagPicker({
-  tags,
-  dialog,
-}: {
-  tags: Term[]
-  dialog: RefObject<HTMLDialogElement | null>
-}) {
+type TagPickerHandle = { open: () => void }
+
+function TagPicker({ tags, ref }: { tags: Term[]; ref: Ref<TagPickerHandle> }) {
+  const dialog = useRef<HTMLDialogElement>(null)
   const results = useRef<HTMLDivElement>(null)
   const [query, setQuery] = useState('')
   const key = normalizeSearch(query)
@@ -45,12 +42,23 @@ function TagPicker({
     (tag) => normalizeSearch(tag.name).includes(key) || normalizeSearch(tag.slug).includes(key)
   )
 
+  useImperativeHandle(
+    ref,
+    () => ({
+      open() {
+        dialog.current?.showModal()
+        // Reset while the list has a layout, before the first frame is painted.
+        results.current?.scrollTo(0, 0)
+      },
+    }),
+    []
+  )
+
   return (
     <dialog
       ref={dialog}
       aria-labelledby="tag-picker-title"
       className="mx-auto mt-[max(1rem,calc(50dvh-18rem))] w-[calc(100%-2rem)] max-w-2xl max-h-none rounded-xl bg-white p-0 text-gray-900 shadow-xl backdrop:bg-gray-950/45"
-      onToggle={() => results.current?.scrollTo(0, 0)}
       onClose={() => setQuery('')}
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close()
@@ -121,8 +129,8 @@ export default function TaxonomyPanel({
   tags: Term[]
   children: ReactNode
 }) {
-  const dialog = useRef<HTMLDialogElement>(null)
-  const openTags = () => dialog.current?.showModal()
+  const picker = useRef<TagPickerHandle>(null)
+  const openTags = () => picker.current?.open()
   const [limit, setLimit] = useState(8)
 
   useEffect(() => {
@@ -222,7 +230,7 @@ export default function TaxonomyPanel({
           </div>
         </div>
       </aside>
-      {tags.length > 0 && <TagPicker tags={tags} dialog={dialog} />}
+      {tags.length > 0 && <TagPicker tags={tags} ref={picker} />}
     </>
   )
 }
