@@ -123,8 +123,12 @@
 @media (max-width: 767px) {
   .art {
     position: static;
-    height: min(64vw, 21rem);
-    object-position: right 62%;
+    width: 152%;
+    max-width: none;
+    height: auto;
+    max-height: 26rem;
+    margin-left: -52%;
+    object-position: right 49%;
     mask-image: linear-gradient(black 75%, transparent);
   }
 
