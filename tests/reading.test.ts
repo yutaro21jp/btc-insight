@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { timelineData } from '../content/bitcoin-history'
+import HistoryArticleLink from '../components/HistoryArticleLink'
 import Markdown from '../components/Markdown'
 import { normalizeSearch } from '../lib/normalize-search'
 
@@ -40,4 +42,23 @@ test('short articles and non-article Markdown have no generated contents', () =>
 test('tags and glossary search accept kana variants, spacing and full-width letters', () => {
   assert.equal(normalizeSearch('ﾏｲﾆﾝｸﾞ'), normalizeSearch('まいにんぐ'))
   assert.equal(normalizeSearch('Ｓｔｒａｔｕｍ　Ｖ２'), normalizeSearch('stratum-v2'))
+})
+
+test('history and calendar links open the dedicated article at its beginning', () => {
+  for (const { events } of timelineData) {
+    for (const { title, relatedPostSlug: slug } of events) {
+      const link = renderToStaticMarkup(createElement(HistoryArticleLink, { slug, title }))
+      if (slug) {
+        assert.match(slug, /^[a-z0-9-]+$/)
+        assert.ok(link.includes(`href="/blog/${slug}"`), title)
+      } else {
+        assert.equal(link, '')
+      }
+    }
+  }
+})
+
+test('unpublished articles have no link on the timeline or calendar', () => {
+  const props = { slug: 'unpublished-history-fixture', title: '記念日' }
+  assert.equal(renderToStaticMarkup(createElement(HistoryArticleLink, props)), '')
 })

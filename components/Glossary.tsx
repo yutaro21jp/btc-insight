@@ -2,6 +2,8 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
+import ReferenceIndex from '@/components/ReferenceIndex'
+import styles from '@/components/BitcoinReference.module.css'
 import { glossary } from '@/content/bitcoin-glossary'
 import { normalizeSearch } from '@/lib/normalize-search'
 
@@ -18,9 +20,9 @@ export default function Glossary() {
     .filter((group) => group.entries.length)
   const count = groups.reduce((sum, g) => sum + g.entries.length, 0)
   return (
-    <div id="index" className="mt-6 scroll-mt-6">
-      <div className="flex items-center gap-3">
-        <div className="relative flex-1">
+    <div id="index" className={`${styles.indexLayout} scroll-mt-6 lg:grid-rows-[max-content_1fr]`}>
+      <div className="flex min-w-0 items-center gap-3 lg:col-start-1">
+        <div className="relative min-w-0 flex-1">
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
@@ -34,9 +36,10 @@ export default function Glossary() {
           </svg>
           <input
             type="search"
+            id="glossary-search"
             aria-label="用語を検索"
             placeholder="例：秘密鍵、UTXO"
-            className="h-12 w-full rounded-lg border border-control pl-11 pr-3"
+            className="h-12 w-full scroll-mt-6 rounded-lg border border-control pl-11 pr-3"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -45,25 +48,12 @@ export default function Glossary() {
           {count}語
         </span>
       </div>
+      <ReferenceIndex
+        kind="glossary"
+        items={groups.map(({ label }) => ({ id: 'row-' + label, label }))}
+      />
       {groups.length > 0 ? (
-        <>
-          <nav aria-label="五十音索引" className="my-5 rounded-lg bg-tint p-2">
-            <ul className="grid grid-cols-6 gap-y-1 sm:flex">
-              {groups.map(({ label }) => (
-                <li
-                  key={label}
-                  className={label === '英数字' ? 'col-span-2 sm:flex-[1.5]' : 'sm:flex-1'}
-                >
-                  <a
-                    className="grid min-h-11 place-items-center rounded font-bold text-accent hover:bg-highlight"
-                    href={'#row-' + label}
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+        <div className="min-w-0 lg:col-start-1">
           {groups.map(({ label, entries }) => (
             <section
               key={label}
@@ -72,7 +62,7 @@ export default function Glossary() {
             >
               <div className="flex items-center justify-between pt-3">
                 <h2 className="text-2xl font-bold text-accent">{label}</h2>
-                <a className="py-3 text-sm text-muted hover:underline" href="#index">
+                <a className="py-3 text-sm text-muted hover:underline lg:hidden" href="#index">
                   索引に戻る ↑
                 </a>
               </div>
@@ -102,9 +92,9 @@ export default function Glossary() {
               </dl>
             </section>
           ))}
-        </>
+        </div>
       ) : (
-        <p className="my-10 text-center">
+        <p className="my-10 text-center lg:col-start-1">
           該当する用語がありません。
           <button className="p-2 text-accent underline" onClick={() => setQuery('')}>
             すべて表示

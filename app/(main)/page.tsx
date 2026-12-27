@@ -2,8 +2,16 @@ import Link from 'next/link'
 import EmptyPosts from '@/components/EmptyPosts'
 import { NewsletterLink } from '@/components/Newsletter'
 import PostCard from '@/components/PostCard'
+import SafeImage from '@/components/SafeImage'
 import { bitcoinContentLinks } from '@/lib/bitcoin-content'
 import { getPosts } from '@/lib/posts'
+
+const bannerText = {
+  glossary: 'ウォレットやUTXOなどの用語を日本語や英語で検索できます。',
+  series: 'お金の歴史から始めて、ビットコインの仕組みを順に学べます。',
+  timeline: '2008年の論文公開から、主な出来事を年ごとにたどります。',
+  calendar: 'ピザデーなど、ビットコインの記念日を月別に探せます。',
+}
 
 export default function HomePage() {
   const posts = getPosts()
@@ -41,21 +49,38 @@ export default function HomePage() {
       </div>
       <nav
         aria-label="ビットコインの特集と資料"
-        className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2"
+        className="mt-12 grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2"
       >
-        {bitcoinContentLinks.map(({ path, title, description }) => (
+        {bitcoinContentLinks.map(({ kind, path, image, title, label }) => (
           <Link
             key={path}
             href={path}
-            className="group block rounded-lg border border-line p-5 hover:border-amber-600 hover:bg-tint"
+            aria-label={title}
+            className="group flex overflow-hidden rounded-lg border bg-surface transition-colors hover:border-amber-600 hover:bg-tint"
           >
-            <span className="flex items-start justify-between gap-3 font-bold [word-break:auto-phrase] text-accent group-hover:underline group-hover:underline-offset-4">
-              {title}
-              <span aria-hidden="true" className="shrink-0">
-                →
+            <span className="relative w-[30%] shrink-0 bg-inset lg:w-1/3">
+              <SafeImage
+                src={image}
+                alt=""
+                fill
+                sizes="(min-width: 1280px) 200px, (min-width: 640px) 16vw, 30vw"
+                className={
+                  kind === 'timeline' ? 'object-cover object-[30%_center]' : 'object-cover'
+                }
+              />
+            </span>
+            <span className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 p-3.5 md:p-4 lg:min-h-32 lg:p-5">
+              <span className="flex items-center justify-between gap-2 font-bold text-accent xl:text-lg">
+                <span className="group-hover:underline group-hover:underline-offset-4">
+                  <span className="lg:hidden">{label}</span>
+                  <span className="hidden lg:inline">{title}</span>
+                </span>
+                <span aria-hidden="true">→</span>
+              </span>
+              <span className="text-balance text-sm leading-relaxed text-muted [overflow-wrap:anywhere] lg:[word-break:auto-phrase]">
+                {bannerText[kind]}
               </span>
             </span>
-            <span className="mt-1.5 block text-sm leading-relaxed text-muted">{description}</span>
           </Link>
         ))}
       </nav>

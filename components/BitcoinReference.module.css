@@ -1,14 +1,11 @@
 .page {
   --radius: 0.375rem;
-  --measure: 56rem;
   --date-rail: 9rem;
   --section-space: 1.5rem;
   --label-size: 0.875rem;
   --event-size: 1.0625rem;
   --period-size: 1.5rem;
 
-  max-inline-size: var(--measure);
-  margin-inline: auto;
   padding-block-start: clamp(2rem, 4vw, 3.75rem);
   color: var(--ink);
 }
@@ -26,38 +23,75 @@
   line-height: 1.75;
 }
 
-.jumpNav {
-  margin-block: var(--section-space);
-  padding: 0.375rem 0.5rem;
-  border-radius: var(--radius);
-  background: var(--tint);
-}
-
-.jumpNav ul {
+.indexLayout {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0.125rem;
+  gap: 1.25rem;
+  margin-block-start: var(--section-space);
 }
 
-.jumpNav.monthNav ul {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+.sidebar {
+  display: contents;
 }
 
-.jumpNav a {
+.banners {
   display: grid;
-  min-block-size: 2.75rem;
-  place-items: center;
-  border-radius: var(--radius);
-  color: var(--accent);
-  font-size: var(--label-size);
-  font-variant-numeric: tabular-nums;
-  font-weight: 650;
+  grid-column: 1 / -1;
+  order: 1;
+  gap: 0.5rem;
 }
 
-.jumpNav a:hover {
-  background: var(--highlight);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+@media (min-width: 48rem) {
+  .banners {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .indexLayout {
+    grid-template-columns: minmax(0, 1fr) clamp(17rem, 24vw, 19rem);
+    column-gap: clamp(2rem, 3vw, 3rem);
+  }
+
+  .sidebar,
+  .indexTrack {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .sidebar[data-kind='glossary'],
+  .sidebar[data-kind='glossary'] .indexTrack {
+    grid-row: 1 / span 2;
+  }
+
+  .sidebar,
+  .indexNav {
+    position: sticky;
+    inset-block-start: 1.5rem;
+    align-self: start;
+    max-block-size: calc(100dvh - 3rem);
+    overflow-y: auto;
+  }
+}
+
+/* On short screens only the index stays beside the text. The banners follow the content. */
+@media (min-width: 64rem) and (min-height: 37.5rem) {
+  .sidebar {
+    display: block;
+  }
+
+  .indexNav {
+    position: static;
+    max-block-size: none;
+    overflow: visible;
+  }
+
+  .banners {
+    grid-template-columns: 1fr;
+  }
+
+  .indexTrack + .banners {
+    margin-block-start: 1rem;
+  }
 }
 
 .period {
@@ -190,14 +224,6 @@ summary.periodHeading {
 }
 
 @media (min-width: 40rem) {
-  .jumpNav ul {
-    grid-template-columns: repeat(10, minmax(0, 1fr));
-  }
-
-  .jumpNav.monthNav ul {
-    grid-template-columns: repeat(auto-fit, minmax(2.75rem, 1fr));
-  }
-
   .period {
     min-block-size: calc(2 * var(--section-space) + 2.75rem);
     padding-inline-start: var(--date-rail);
@@ -215,12 +241,6 @@ summary.periodHeading {
 
   .periodBody {
     margin-block-start: 0;
-  }
-}
-
-@media (max-width: 22rem) {
-  .jumpNav ul {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 

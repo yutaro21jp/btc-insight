@@ -4,6 +4,7 @@ type TimelineEvent = {
   dateLabel?: string
   monthDay?: `${number}-${number}`
   includeInCalendar?: boolean
+  // 年表と記念日カレンダーには、その出来事を主題とする公開記事のslugだけを指定します。
   relatedPostSlug?: string
 }
 

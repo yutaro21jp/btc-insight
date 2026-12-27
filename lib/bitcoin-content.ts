@@ -8,8 +8,13 @@ export const bitcoinBeginnerSeries = {
 }
 
 export const bitcoinContentLinks = [
-  bitcoinReference.glossary,
-  { ...bitcoinBeginnerSeries, label: '入門シリーズ' },
-  bitcoinReference.timeline,
-  bitcoinReference.calendar,
-]
+  { kind: 'glossary', ...bitcoinReference.glossary },
+  {
+    kind: 'series',
+    ...bitcoinBeginnerSeries,
+    label: '入門シリーズ',
+    image: '/images/posts/what-is-money.webp',
+  },
+  { kind: 'timeline', ...bitcoinReference.timeline },
+  { kind: 'calendar', ...bitcoinReference.calendar },
+] as const
