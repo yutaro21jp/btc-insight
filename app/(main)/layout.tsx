@@ -30,7 +30,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
         dangerouslySetInnerHTML={{ __html: serializeJsonLd([organizationJsonLd, websiteJsonLd]) }}
       />
       <Header />
-      <main className="max-w-7xl mx-auto px-4">{children}</main>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">{children}</main>
       <Footer />
     </>
   )

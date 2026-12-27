@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import AuthorBio from '@/components/AuthorBio'
-import BitcoinBeginnerSeriesBanner from '@/components/BitcoinBeginnerSeriesBanner'
+import SeriesNavigation from '@/components/SeriesNavigation'
 import Markdown from '@/components/Markdown'
 import Newsletter from '@/components/Newsletter'
 import PostCard from '@/components/PostCard'
@@ -58,7 +58,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const authorTitle = [author?.title, author?.organization].filter(Boolean).join(' / ')
   const breadcrumbs = [
     { name: 'ホーム', href: '/' },
-    { name: 'ブログ', href: '/blog' },
+    { name: '記事一覧', href: '/blog' },
     ...post.categories
       .slice(0, 1)
       .map((term) => ({ name: term.name, href: `/categories/${encodeURIComponent(term.slug)}` })),
@@ -127,29 +127,32 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   )
 
   return (
-    <div className="max-w-3xl mx-auto py-10 sm:px-4">
+    <div className="max-w-3xl mx-auto pt-6 sm:pt-9 sm:px-4">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
-      <nav aria-label="パンくずリスト" className="text-sm text-gray-500 mb-4 flex flex-wrap gap-1">
-        {breadcrumbs.map((item, index) => (
-          <span key={item.href} className="flex items-center gap-1">
-            {index === breadcrumbs.length - 1 ? (
-              <span className="inline-flex w-2 h-2 rounded-full bg-gray-400" aria-label="現在地" />
-            ) : (
-              <Link href={item.href} className="hover:underline">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm text-gray-600">
+        <nav aria-label="パンくずリスト" className="flex flex-wrap items-center gap-2">
+          {breadcrumbs.slice(0, -1).map((item, index) => (
+            <span key={item.href} className="flex items-center gap-2">
+              {index > 0 && (
+                <span aria-hidden="true" className="text-gray-400">
+                  /
+                </span>
+              )}
+              <Link href={item.href} className="hover:text-amber-800 hover:underline">
                 {item.name}
               </Link>
-            )}
-            {index < breadcrumbs.length - 1 && <span aria-hidden="true">/</span>}
-          </span>
-        ))}
-      </nav>
+            </span>
+          ))}
+        </nav>
+        <time dateTime={post.date}>{formatDate(post.date)}</time>
+      </div>
       {beginnerEpisode && (
         <p className="mb-2 flex flex-wrap items-center gap-x-3 text-sm text-gray-600">
           <Link
-            href={bitcoinBeginnerSeries.path}
+            href={bitcoinBeginnerSeries.path + '#episode-' + beginnerEpisode.number}
             className="font-semibold text-amber-800 underline underline-offset-4"
           >
             {bitcoinBeginnerSeries.title}
@@ -157,7 +160,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <span>第{beginnerEpisode.number}回</span>
         </p>
       )}
-      <h1 className="mb-4 text-2xl font-bold leading-snug [word-break:auto-phrase] sm:text-3xl">
+      <h1 className="mb-5 text-2xl font-bold leading-snug text-gray-900 [text-wrap:balance] [word-break:auto-phrase] [overflow-wrap:anywhere] sm:text-3xl sm:leading-snug">
         {post.title}
       </h1>
       {post.showImage && post.image && (
@@ -167,13 +170,14 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           width={800}
           height={450}
           sizes="(min-width: 768px) 768px, 100vw"
-          className="rounded w-full h-auto mb-6"
+          loading="eager"
+          className="rounded-lg w-full h-auto mb-6 bg-gray-100"
         />
       )}
-      <article className="text-gray-800 leading-relaxed break-words [overflow-wrap:anywhere]">
-        <Markdown>{post.body}</Markdown>
+      <article className="text-gray-800 text-[1.0625rem] leading-[1.85] sm:text-lg sm:leading-[1.85] [overflow-wrap:anywhere]">
+        <Markdown withContents>{post.body}</Markdown>
       </article>
-      {beginnerEpisode && <BitcoinBeginnerSeriesBanner className="mt-8" />}
+      {beginnerEpisode && <SeriesNavigation number={beginnerEpisode.number} />}
 
       <div className="mt-10">
         {author ? (
@@ -240,12 +244,12 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       )}
       {post.categories.length > 0 && (
         <div className="mt-10 flex items-center flex-wrap gap-2">
-          <span className="text-lg font-semibold mr-2">カテゴリ：</span>
+          <span className="text-sm font-semibold text-gray-700 mr-2">カテゴリ：</span>
           {post.categories.map((term) => (
             <Link
               key={term.slug}
               href={`/categories/${encodeURIComponent(term.slug)}`}
-              className="bg-gray-200 text-gray-700 px-3 py-1 rounded-full text-sm hover:bg-gray-300 transition"
+              className="bg-amber-50 text-amber-900 px-3 py-1 rounded-full text-sm hover:bg-amber-100 transition"
             >
               {term.name}
             </Link>
@@ -254,12 +258,12 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       )}
       {post.tags.length > 0 && (
         <div className="mt-4 flex items-center flex-wrap gap-2">
-          <span className="text-lg font-semibold mr-2">タグ：</span>
+          <span className="text-sm font-semibold text-gray-700 mr-2">タグ：</span>
           {post.tags.map((term) => (
             <Link
               key={term.slug}
               href={`/tags/${encodeURIComponent(term.slug)}`}
-              className="bg-pink-100 text-pink-800 px-3 py-1 rounded-full text-sm hover:bg-pink-200 transition"
+              className="bg-white border text-gray-700 px-3 py-1 rounded-full text-sm hover:border-amber-500 transition"
             >
               {term.name}
             </Link>

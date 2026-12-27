@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import EmptyPosts from '@/components/EmptyPosts'
+import { NewsletterLink } from '@/components/Newsletter'
 import PostCard from '@/components/PostCard'
 import { bitcoinContentLinks } from '@/lib/bitcoin-content'
 import { getPosts } from '@/lib/posts'
@@ -13,19 +14,13 @@ export default function HomePage() {
   const nextPost = posts.find((post) => !featured.includes(post))
 
   return (
-    <div className="max-w-7xl mx-auto px-4">
-      <h1 className="text-xl text-center my-8">
-        ビットコインの最新ニュースを、日本語で、わかりやすく。
-      </h1>
-      <div className="text-center mb-16">
-        <a
-          href="https://diamondhandscommunity.substack.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-6 rounded-lg text-lg transition duration-300"
-        >
-          無料ニュースレターに登録
-        </a>
+    <>
+      <div className="my-7 flex flex-col items-center gap-5 text-center sm:my-9 md:flex-row md:justify-between md:text-left">
+        <h1 className="text-lg min-[360px]:text-xl font-bold leading-relaxed text-gray-900 [text-wrap:balance] [word-break:auto-phrase] lg:text-2xl">
+          <span className="inline-block">ビットコインの最新ニュースを、</span>
+          <span className="inline-block">日本語で、わかりやすく。</span>
+        </h1>
+        <NewsletterLink />
       </div>
       {featured.length ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -39,9 +34,9 @@ export default function HomePage() {
       <div className="text-center mt-8">
         <Link
           href={nextPost ? `/blog#post-${nextPost.slug}` : '/blog'}
-          className="inline-block bg-black text-white px-6 py-2 rounded hover:bg-gray-800 transition"
+          className="inline-block bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition"
         >
-          {nextPost ? '▶︎ ブログ記事をさらに見る' : '▶︎ 記事一覧を見る'}
+          {nextPost ? '記事をさらに見る →' : '記事一覧を見る →'}
         </Link>
       </div>
       <nav
@@ -66,6 +61,6 @@ export default function HomePage() {
           </Link>
         ))}
       </nav>
-    </div>
+    </>
   )
 }

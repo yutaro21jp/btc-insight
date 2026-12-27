@@ -28,13 +28,16 @@ export default function TermPosts({
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 pt-8">
+    <div className="pt-6 sm:pt-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbs) }}
       />
-      <h1 className="text-4xl font-extrabold my-8 text-center text-gray-800">{term.name}</h1>
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <h1 className="mb-2 flex flex-wrap items-baseline gap-x-3 text-2xl font-bold text-gray-900 sm:text-3xl lg:mb-6">
+        {term.name}
+        <span className="text-sm font-normal text-gray-600">{posts.length}件</span>
+      </h1>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-8">
         <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6 content-start">
           {posts.map((post) => (
             <PostCard key={post.slug} post={post} />

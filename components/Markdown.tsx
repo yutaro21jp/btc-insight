@@ -1,5 +1,6 @@
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import { articleContents } from '@/lib/article-contents'
 import XTweetEmbed from '@/components/XTweetEmbed'
 
 function videoId(url: string) {
@@ -20,24 +21,40 @@ function videoId(url: string) {
 }
 
 /** Plain Markdown only: no raw HTML, JSX, or executable article content. */
-export default function Markdown({ children }: { children: string }) {
+export default function Markdown({
+  children,
+  withContents = false,
+}: {
+  children: string
+  withContents?: boolean
+}) {
   return (
     <ReactMarkdown
-      remarkPlugins={[remarkGfm]}
+      remarkPlugins={withContents ? [remarkGfm, articleContents] : [remarkGfm]}
       skipHtml
       components={{
-        h1: ({ children }) => (
-          <h2 className="border-l-4 border-orange-500 pl-4 text-2xl font-bold my-8 border-b-2 border-orange-400 pb-2">
-            {children}
-          </h2>
+        nav: ({ children }) => (
+          <details className="my-8 rounded-lg border border-gray-200 bg-gray-50 text-base">
+            <summary className="cursor-pointer px-4 py-3 font-bold text-gray-800 marker:text-amber-700">
+              この記事の目次
+            </summary>
+            <nav aria-label="この記事の目次" className="px-5 pb-3">
+              <ul className="list-disc pl-5 text-sm leading-relaxed marker:text-amber-700 [&_li]:mb-0">
+                {children}
+              </ul>
+            </nav>
+          </details>
         ),
-        h2: ({ children }) => (
-          <h2 className="border-l-4 border-orange-500 pl-4 text-2xl font-bold my-8 border-b-2 border-orange-400 pb-2">
+        h1: ({ children }) => <h2 className="article-heading">{children}</h2>,
+        h2: ({ children, id }) => (
+          <h2 id={id} className="article-heading">
             {children}
           </h2>
         ),
         h3: ({ children }) => (
-          <h3 className="border-b-2 border-orange-400 pb-2 text-xl font-bold my-6">{children}</h3>
+          <h3 className="mt-8 mb-4 text-lg font-bold leading-relaxed text-amber-900 sm:text-xl">
+            {children}
+          </h3>
         ),
         h4: ({ children }) => (
           <h4 className="text-xl font-bold text-orange-600 mt-6 mb-3">{children}</h4>
@@ -72,7 +89,7 @@ export default function Markdown({ children }: { children: string }) {
                 )
             }
           }
-          return <p className="mb-4 text-lg">{children}</p>
+          return <p className="mb-5">{children}</p>
         },
         blockquote: ({ children }) => (
           <blockquote className="border-l-4 border-gray-300 pl-4 py-2 my-4 italic text-lg">
@@ -80,10 +97,10 @@ export default function Markdown({ children }: { children: string }) {
           </blockquote>
         ),
         ul: ({ children }) => (
-          <ul className="list-disc list-outside mb-4 pl-5 text-lg">{children}</ul>
+          <ul className="list-disc list-outside mb-5 pl-6 marker:text-amber-700">{children}</ul>
         ),
         ol: ({ children, start }) => (
-          <ol start={start} className="list-decimal list-outside mb-4 pl-5 text-lg">
+          <ol start={start} className="list-decimal list-outside mb-5 pl-6 marker:text-amber-700">
             {children}
           </ol>
         ),
@@ -98,13 +115,22 @@ export default function Markdown({ children }: { children: string }) {
           <code className={`font-mono ${className || ''}`}>{children}</code>
         ),
         a: ({ children, href }) => {
+          if (href?.startsWith('#section-'))
+            return (
+              <a
+                className="block py-1.5 text-gray-800 [text-wrap:pretty] [word-break:auto-phrase] hover:text-amber-800 hover:underline"
+                href={href}
+              >
+                {children}
+              </a>
+            )
           const external = href?.startsWith('https://') || href?.startsWith('http://')
           return (
             <a
               href={href}
               target={external ? '_blank' : undefined}
               rel={external ? 'noopener noreferrer' : undefined}
-              className="text-blue-600 hover:underline break-all"
+              className="text-blue-800 underline decoration-blue-300 underline-offset-4 hover:decoration-current [overflow-wrap:anywhere]"
             >
               {children}
             </a>
@@ -122,17 +148,22 @@ export default function Markdown({ children }: { children: string }) {
           />
         ),
         table: ({ children }) => (
-          <table className="block w-full overflow-x-auto my-6 text-left border-collapse [overflow-wrap:normal]">
-            {children}
-          </table>
+          <div className="my-6 overflow-x-auto">
+            <table className="w-full text-left text-sm leading-relaxed sm:text-base border-collapse [overflow-wrap:normal]">
+              {children}
+            </table>
+          </div>
         ),
         th: ({ children, style }) => (
-          <th style={style} className="border border-gray-300 bg-gray-100 px-4 py-2 font-semibold">
+          <th
+            style={style}
+            className="border border-gray-200 bg-gray-100 px-3 py-2 font-semibold [word-break:keep-all]"
+          >
             {children}
           </th>
         ),
         td: ({ children, style }) => (
-          <td style={style} className="border border-gray-300 px-4 py-2">
+          <td style={style} className="border border-gray-200 px-3 py-2 align-top">
             {children}
           </td>
         ),

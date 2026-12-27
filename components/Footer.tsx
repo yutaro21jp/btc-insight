@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { bitcoinContentLinks } from '@/lib/bitcoin-content'
 
 const footerLinkClass =
-  'inline-flex min-h-6 items-center rounded-sm hover:text-gray-900 hover:underline hover:underline-offset-4'
+  'inline-flex min-h-9 items-center rounded-sm hover:text-amber-800 hover:underline hover:underline-offset-4'
 
 export default function Footer() {
   return (
@@ -87,7 +87,7 @@ export default function Footer() {
               </span>
               <ul
                 aria-labelledby="footer-content-label"
-                className="flex flex-wrap justify-center gap-x-3 gap-y-2 sm:gap-x-4"
+                className="flex flex-wrap justify-center gap-x-3 gap-y-1 sm:gap-x-4"
               >
                 {bitcoinContentLinks.map(({ path, label }) => (
                   <li key={path}>
@@ -99,7 +99,7 @@ export default function Footer() {
               </ul>
             </div>
           </nav>
-          <div className="order-2 text-center text-sm text-gray-500 md:order-1 md:text-left">
+          <div className="order-2 text-center text-sm text-gray-600 md:order-1 md:text-left">
             &copy; {new Date().getFullYear()}{' '}
             <Link href="/" className="hover:underline">
               BTCインサイト

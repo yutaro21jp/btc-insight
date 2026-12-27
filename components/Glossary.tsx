@@ -3,23 +3,16 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { glossary } from '@/content/bitcoin-glossary'
-
-function normalize(text: string) {
-  return text
-    .normalize('NFKC')
-    .toLowerCase()
-    .replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 96))
-    .replace(/[\s・-]/g, '')
-}
+import { normalizeSearch } from '@/lib/normalize-search'
 
 export default function Glossary() {
   const [query, setQuery] = useState('')
-  const key = normalize(query)
+  const key = normalizeSearch(query)
   const groups = Object.entries(glossary)
     .map(([label, entries]) => ({
       label,
       entries: entries.filter(([name, english, reading]) =>
-        [name, english, reading].some((value) => normalize(value).includes(key))
+        [name, english, reading].some((value) => normalizeSearch(value).includes(key))
       ),
     }))
     .filter((group) => group.entries.length)

@@ -1,21 +1,38 @@
+export function NewsletterLink() {
+  return (
+    <a
+      href="https://diamondhandscommunity.substack.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#f7931a] px-5 py-3 font-bold text-gray-950 transition hover:bg-amber-400"
+    >
+      無料ニュースレターに登録
+      <svg
+        aria-hidden="true"
+        className="size-4"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M3 13 13 3M4 3h9v9" />
+      </svg>
+    </a>
+  )
+}
+
 export default function Newsletter() {
   return (
-    <div className="mt-10 p-6 bg-gray-100 rounded-lg text-center">
-      <h2 className="text-2xl font-bold mb-4">
-        ビットコインの最新ニュースを、日本語で、わかりやすくお届け。
+    <div className="mt-10 rounded-lg bg-gray-50 p-5 text-center sm:p-8">
+      <h2 className="text-xl font-bold text-gray-900 sm:text-2xl">
+        ビットコインのニュースをメールで
       </h2>
-      <p className="text-gray-700 mb-6 text-left">
-        基礎から最前線まで
-        ──ビットコインに関する本質的な情報と技術的背景を、毎週わかりやすく解説しています。ノイズに惑わされず、確かな理解を手に入れたいあなたへ。
+      <p className="my-4 text-gray-700 leading-relaxed [text-wrap:balance]">
+        ビットコインの基礎から開発の最新動向まで、毎週日本語でお届けします。
       </p>
-      <a
-        href="https://diamondhandscommunity.substack.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-block bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-6 rounded-lg text-lg transition duration-300"
-      >
-        無料ニュースレターに登録
-      </a>
+      <NewsletterLink />
     </div>
   )
 }

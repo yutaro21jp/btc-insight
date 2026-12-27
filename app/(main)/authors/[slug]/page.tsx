@@ -74,8 +74,8 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 pt-8">
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div className="pt-6 sm:pt-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-8">
         <div className="lg:col-span-2 space-y-8">
           <section aria-labelledby="author-name">
             <div className="flex flex-col md:flex-row md:items-center gap-4">
