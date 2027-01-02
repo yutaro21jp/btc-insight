@@ -7,6 +7,17 @@ const defaultTitle = 'BTCインサイト'
 const defaultDescription = 'ビットコインの最新ニュースを日本語で、わかりやすく。'
 const defaultOgImage = new URL('/images/og/no-image.webp', siteUrl).toString()
 
+// Keep local and Vercel preview visits out of the production reports.
+const analyticsScript = `if (location.hostname === 'btc-insight.vercel.app') {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-N9858DKX';
+  document.head.appendChild(tag);
+}`
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: defaultTitle,
@@ -46,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ja" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: analyticsScript }} />
       </head>
       <body>{children}</body>
     </html>
