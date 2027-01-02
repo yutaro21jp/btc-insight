@@ -6,6 +6,10 @@ import SafeImage from '@/components/SafeImage'
 import { bitcoinContentLinks } from '@/lib/bitcoin-content'
 import { getPosts } from '@/lib/posts'
 
+export const metadata = {
+  verification: { google: 'QRnj2Gv4yubZrNyKGSpv1cD_-lPpqHKRk6nGtZjekvw' },
+}
+
 const bannerText = {
   glossary: 'ウォレットやUTXOなどの用語を日本語や英語で検索できます。',
   series: 'お金の歴史から始めて、ビットコインの仕組みを順に学べます。',
